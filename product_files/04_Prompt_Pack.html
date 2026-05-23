@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character IP Blueprint — Prompts & Templates Pack</title>
+<style>
+@page {
+  size: A4 portrait;
+  margin: 14mm 12mm;
+}
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #1a1a2e;
+  background: #fff;
+  font-size: 10pt;
+  line-height: 1.6;
+}
+.cover {
+  min-height: 260mm;
+  background: linear-gradient(135deg, #16213e 0%, #1a1a2e 100%);
+  color: #fff;
+  padding: 40mm 20mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  page-break-after: always;
+}
+.cover .tag {
+  font-size: 9pt;
+  letter-spacing: 3px;
+  color: #00d9ff;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.cover h1 {
+  font-size: 28pt;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 20px 0;
+  color: #fff;
+}
+.cover .subtitle {
+  font-size: 13pt;
+  color: rgba(255,255,255,0.85);
+  margin: 0 0 40px 0;
+  max-width: 400px;
+}
+.prompt-page {
+  padding: 30mm 20mm;
+  page-break-after: always;
+}
+.section-header {
+  margin-bottom: 30px;
+}
+.section-num {
+  font-size: 9pt;
+  letter-spacing: 2px;
+  color: #00d9ff;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 8px;
+}
+h2.section-title {
+  font-size: 18pt;
+  color: #1a1a2e;
+  margin: 0 0 15px 0;
+  line-height: 1.3;
+}
+.section-line {
+  width: 60px;
+  height: 3px;
+  background: #00d9ff;
+}
+.prompt-card {
+  background: #1a1a2e;
+  color: #fff;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 20px 0;
+  font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+  font-size: 9pt;
+  line-height: 1.8;
+}
+.prompt-card h3 {
+  color: #00d9ff;
+  margin: 0 0 15px 0;
+  font-size: 13pt;
+  font-family: -apple-system, sans-serif;
+}
+.prompt-tag {
+  display: inline-block;
+  background: #00d9ff;
+  color: #1a1a2e;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 8pt;
+  font-weight: 700;
+  margin-right: 10px;
+  font-family: -apple-system, sans-serif;
+}
+.prompt-code {
+  background: rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  margin-top: 15px;
+}
+.variable {
+  color: #ffd700;
+  font-weight: 600;
+}
+.module-header {
+  background: linear-gradient(135deg, #16213e, #0f3460);
+  color: #fff;
+  padding: 20px 25px;
+  border-radius: 12px;
+  margin: 30px 0 20px 0;
+}
+.module-header h3 {
+  color: #fff;
+  margin: 0 0 5px 0;
+  font-size: 14pt;
+}
+.module-header p {
+  color: rgba(255,255,255,0.8);
+  margin: 0;
+  font-size: 10pt;
+}
+.tip-box {
+  background: #f0f4ff;
+  border-left: 4px solid #00d9ff;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 0 8px 8px 0;
+}
+.tip-box .label {
+  font-weight: 700;
+  color: #16213e;
+  font-size: 9pt;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.tip-box p {
+  margin: 0;
+  color: #555;
+}
+.usage-guide {
+  background: #fff;
+  border: 2px solid #00d9ff;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 15px 0;
+}
+.usage-guide h4 {
+  color: #16213e;
+  margin: 0 0 10px 0;
+  font-size: 11pt;
+}
+.step-list {
+  counter-reset: step-counter;
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+}
+.step-list li {
+  counter-increment: step-counter;
+  padding: 8px 0 8px 35px;
+  position: relative;
+}
+.step-list li::before {
+  content: counter(step-counter);
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 24px;
+  height: 24px;
+  background: #00d9ff;
+  color: #1a1a2e;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 10pt;
+}
+.quick-ref-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+.grid-card {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 15px;
+}
+.grid-card h5 {
+  color: #16213e;
+  margin: 0 0 8px 0;
+  font-size: 11pt;
+}
+.grid-card p {
+  margin: 0;
+  font-size: 9pt;
+  color: #666;
+}
+.prompt-label {
+  background: #e94560;
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 8pt;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+.model-tag {
+  display: inline-block;
+  background: #16213e;
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 7pt;
+  margin-right: 5px;
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <span class="tag">Prompts & Templates Pack</span>
+  <h1>Character IP Blueprint<br/>Prompts & Templates</h1>
+  <p class="subtitle">Complete Library of Seed Prompts, Generation Templates, and Copy Formulas — Ready to Copy, Paste, and Customize</p>
+  <div style="margin-top: 60px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.3);">
+    <p style="color: rgba(255,255,255,0.7); font-size: 10pt; margin: 0;">
+      Includes: Base character prompts, expression templates, pose presets,<br/>
+      background consistency, merchandise-ready, and copy formulas
+    </p>
+  </div>
+</section>
+
+<!-- SECTION 1: BASE CHARACTER PROMPTS -->
+<section class="prompt-page" id="base-prompts">
+  <div class="section-header">
+    <span class="section-num">Module 1</span>
+    <h2 class="section-title">Base Character Seed Prompts</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="module-header">
+    <h3>Core Seed Prompt Template</h3>
+    <p>The foundational prompt that establishes your character's visual identity</p>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-tag">BASE SEED</span> Master Character Template</h3>
+    <div class="prompt-code">[CHARACTER NAME], a highly skilled AI automation expert with a distinctive appearance. The character has [EYE COLOR/SHAPE - e.g., warm brown eyes with a thoughtful expression], [HAIR STYLE/COLOR - e.g., short dark hair with subtle gray at the temples], and [DISTINCTIVE FEATURES - e.g., wears stylish rectangular glasses].
+
+Always wears [CLOTHING DESCRIPTION - e.g., a well-fitted dark blazer over a crisp white shirt, subtle brand colors visible]. Expression: [PRIMARY EXPRESSION - e.g., engaged, slightly playful]. Pose: [TYPICAL POSE - e.g., leaning slightly forward, hands animated].
+
+Background: [BRAND SETTING - e.g., a modern tech workspace with floating holographic displays, brand color accents]. Lighting: [LIGHTING STYLE - e.g., soft blue-white key light with warm fill]. Aspect ratio: 16:9, 4K resolution, professional photography quality.</div>
+  </div>
+
+  <div class="usage-guide">
+    <h4>How to Use This Prompt</h4>
+    <ol class="step-list">
+      <li>Replace all [VARIABLES] with your specific character details</li>
+      <li>Keep the structure intact — it provides consistent results</li>
+      <li>Test with your image generation tool (Midjourney, DALL-E, etc.)</li>
+      <li>Refine variables based on test results until consistency is achieved</li>
+      <li>Save your refined version as your "base seed"</li>
+    </ol>
+  </div>
+
+  <div class="tip-box">
+    <p class="label">Pro Tip</p>
+    <p>Start with the most basic description and add complexity gradually. Too many details upfront can cause inconsistency. Build your way up to the full prompt.</p>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-tag">FACE CONSISTENCY</span> Facial Features Lock</h3>
+    <div class="prompt-code">[CHARACTER NAME] facial structure specifications:
+
+• Face Shape: [e.g., oval with slightly angular jawline]
+• Eye Shape: [e.g., almond-shaped, slightly upturned outer corners]
+• Eye Size: [e.g., medium, proportionally balanced]
+• Nose: [e.g., straight bridge, slightly rounded tip]
+• Mouth: [e.g., defined lips, natural smile line]
+• Skin Tone: [e.g., warm medium with golden undertones]
+• Distinctive Mark: [e.g., small birthmark near left eye]
+
+All generations must maintain these exact ratios. Maximum variation tolerance: 5%.</div>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-tag">SPATIAL REFERENCE</span> Body Positioning System</h3>
+    <div class="prompt-code">[CHARACTER NAME] body measurement reference:
+
+• Head-to-Body Ratio: 1:7 (classic proportions)
+• Shoulder Width: Approximately 1.5 head widths
+• Arm Length: Hands reach mid-thigh when standing
+• Key Landmarks: [e.g., eyes at midline, shoulders at 1/4 mark]
+• Frame Zone: Character always positioned in center 60% of frame
+
+Camera positioning: Eye level or slightly low angle for authority. Three-quarter view preferred for versatility.</div>
+  </div>
+</section>
+
+<!-- SECTION 2: EXPRESSION VARIATIONS -->
+<section class="prompt-page" id="expression-prompts">
+  <div class="section-header">
+    <span class="section-num">Module 2</span>
+    <h2 class="section-title">Expression Variation Prompts</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p>Use these prompts to generate consistent emotional expressions for your character across all content types.</p>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-label">EXCITED</span> Enthusiastic Expression</h3>
+    <div class="prompt-code"><span class="model-tag">Midjourney</span>
+[Character name], highly enthusiastic and excited expression. Eyes wide with genuine excitement, slight raise of eyebrows, natural open smile showing teeth slightly. Head tilted slightly upward and to the side. Body leaning forward slightly with energy.
+
+Same character consistency as base seed. Warm lighting, 4K, professional photography. --s 200 --ar 16:9</div>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-label">FOCUSED</span> Concentrated Thinking</h3>
+    <div class="prompt-code"><span class="model-tag">DALL-E</span>
+[Character name] with focused, concentrated expression. Eyes narrowed slightly in thought, eyebrows drawn together subtly, mouth in a slight, thoughtful frown. Gaze directed slightly downward or to the side.
+
+Maintains exact facial consistency from reference. Studio lighting, clean background, 4K quality. The expression conveys deep engagement and analytical thinking.</div>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-label">EXPLAINING</span> Teaching/Instruction Mode</h3>
+    <div class="prompt-code"><span class="model-tag">Stable Diffusion</span>
+[Character name] in explaining gesture, friendly educational expression. Eyes warm and engaged, slight encouraging smile, one hand raised with palm open in welcoming teaching gesture.
+
+Face in three-quarter view, body angled toward viewer. Same character DNA as [reference seed]. Background: modern tech setting with brand elements. Natural lighting with soft fill. 4K, cinematic quality.</div>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-label">SURPRISED</span> Impressed/Discovered Reaction</h3>
+    <div class="prompt-code"><span class="model-tag">Flux</span>
+[Character name] showing genuinely surprised expression. Eyes widened, eyebrows raised high, mouth slightly open in an "aha" moment. Head tilted slightly back as if just discovered something fascinating.
+
+Body language conveys discovery. Same consistent facial features. Professional studio lighting with dramatic key light. 4K, sharp focus.</div>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-label">THINKING</span> Problem-Solving Mode</h3>
+    <div class="prompt-code"><span class="model-tag">Midjourney</span>
+[Character name] in deep thinking mode, hand on chin. Eyes slightly narrowed but not unfriendly, eyebrow raised on one side, mouth in contemplative slight purse.
+
+Body slightly turned away from camera, suggesting internal focus. Background: workspace setting with visible problem elements (screens, notes). Dramatic lighting emphasizing face. 4K. --v 6 --style raw</div>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-label">REACTING</span> Response to Information</h3>
+    <div class="prompt-code"><span class="model-tag">Kling/Runway</span>
+[Character name] reacting to surprising information with balanced expression. One eyebrow raised, slight head tilt, hands gesture showing consideration.
+
+Expression conveys "processing" rather than extreme emotion. Natural background setting, professional lighting. Video reference style, consistent with [seed prompt].</div>
+  </div>
+</section>
+
+<!-- SECTION 3: POSE TEMPLATES -->
+<section class="prompt-page" id="pose-templates">
+  <div class="section-header">
+    <span class="section-num">Module 3</span>
+    <h2 class="section-title">Pose & Action Templates</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p>Generate your character in various poses for different content types — intros, tutorials, announcements, and more.</p>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-label">INTRO POSE</span> Opening Shot</h3>
+    <div class="prompt-code">[Character name] in confident intro pose. Standing tall, feet shoulder-width apart, weight slightly forward. One hand gestures toward camera in welcoming motion, other hand at side or on hip.
+
+Head held high, direct eye contact with camera, warm professional smile. Full body visible from mid-thigh up. Background: branded workspace with dynamic elements. Cinematic lighting with dramatic key light from upper right. 4K, --ar 16:9.</div>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-label">TUTORIAL POSE</span> Teaching Position</h3>
+    <div class="prompt-code">[Character name] in teaching position, standing beside invisible whiteboard or screen. Body slightly angled toward implied teaching area, one arm extended pointing or gesturing.
+
+Expression: engaged, patient, educational. Face visible, positioned in left third of frame (rule of thirds). Background: clean professional setting with subtle brand elements. Soft diffused lighting. 4K.</div>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-label">SEATED POSE</span> Interview/Discussion</h3>
+    <div class="prompt-code">[Character name] seated in professional chair, posture straight but relaxed. Hands folded in lap or resting on armrest. Upper body visible, camera at eye level.
+
+Expression: attentive, confident, ready to engage. Background: home office or professional setting with bookcase/plant elements. Warm lighting with natural window light source. 4K, professional portrait quality.</div>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-label">ANNOUNCEMENT POSE</span> Important News</h3>
+    <div class="prompt-code">[Character name] delivering important announcement. Standing at slight angle, one hand raised with palm out (emphasis gesture). Expression: serious but approachable, conveying importance without alarm.
+
+Direct eye contact with camera. Full body visible in frame. Background: brand-colored backdrop with subtle pattern. Dramatic lighting with slight rim light for separation. 4K.</div>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-label">CASUAL POSE</span> Relatable/Personal</h3>
+    <div class="prompt-code">[Character name] in relaxed casual pose. Sitting on desk edge or leaning against wall, one leg crossed, casual but professional attire. Expression: friendly, relatable, like talking to a friend.
+
+Camera at slight upward angle for approachability. Natural background with visible personal elements (photos, plants). Soft natural lighting. 4K.</div>
+  </div>
+</section>
+
+<!-- SECTION 4: BACKGROUND CONSISTENCY -->
+<section class="prompt-page" id="background-prompts">
+  <div class="section-header">
+    <span class="section-num">Module 4</span>
+    <h2 class="section-title">Background & Setting Prompts</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p>Create consistent branded environments that reinforce your character identity while remaining visually distinct.</p>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-tag">WORKSPACE</span> Primary Branded Office</h3>
+    <div class="prompt-code">[Character name]'s signature workspace: Modern minimalist home office with curved desk featuring subtle brand color accent lighting (insert color hex). Dual monitors in modern frame design. Floating holographic display panels in background.
+
+Environmental details: Living plant wall on left side, professional bookshelf with tech books on right. Floor: dark polished concrete with subtle reflective quality. Ambient lighting: cool blue-white with warm accent from desk lamp.
+
+Brand elements to include: [YOUR BRAND LOGO OR COLOR SCHEME]. This background must be used consistently across all [Character name] content.</div>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-tag">LAB SETTING</span> Tech/Innovation Environment</h3>
+    <div class="prompt-code">[Character name] in futuristic tech laboratory environment. Sleek white surfaces with brand color accent lighting strips. Multiple screens and holographic data displays visible. Clean, organized, high-tech aesthetic.
+
+Equipment visible: [describe relevant tech items]. Shelving with innovation artifacts. Modern seating options. Dramatic overhead lighting with accent spots on key areas. Background conveys cutting-edge innovation and expertise.</div>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-tag">NATURAL</span> Outdoor/Conference Setting</h3>
+    <div class="prompt-code">[Character name] in professional outdoor setting or conference environment. Clean modern architecture visible in background, natural light dominating. Background may include: modern building facade, outdoor seating area, or professional event space.
+
+Lighting: Natural daylight with soft fill, golden hour warmth preferred. Environment should convey accessibility and real-world application while maintaining professional polish.</div>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-tag">NEUTRAL</span> Clean Branded Backdrop</h3>
+    <div class="prompt-code">[Character name] in clean, minimal branded backdrop. Solid or subtle gradient background in [brand primary color]. No distracting elements. Simple geometric accent shapes in [brand accent color].
+
+This backdrop is versatile for thumbnails, intro cards, and overlay graphics. Professional studio lighting, no environmental context. Consistent framing: character centered or using rule of thirds.</div>
+  </div>
+</section>
+
+<!-- SECTION 5: MERCHANDISE PROMPTS -->
+<section class="prompt-page" id="merchandise-prompts">
+  <div class="section-header">
+    <span class="section-num">Module 5</span>
+    <h2 class="section-title">Merchandise & Asset Prompts</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p>Generate your character in formats optimized for merchandise, print products, and multi-purpose use.</p>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-label">MERCH BASE</span> T-Shirt/Product Print</h3>
+    <div class="prompt-code">[Character name] on clean white background, isolated. Character facing forward, full body visible, standing in confident neutral pose with arms at sides.
+
+High detail, suitable for merchandise printing (t-shirts, mugs, stickers, posters). Transparent PNG output requested. No shadows, no additional elements, no background texture.
+
+Maintain exact facial and costume consistency with brand reference. 4K, centered composition, even lighting.</div>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-label">ICON</span> Profile/Avatar</h3>
+    <div class="prompt-code">[Character name] portrait, optimized for circular crop and profile picture use. Upper body and head visible, centered in frame. Direct friendly expression, eye contact with camera.
+
+Must read clearly at small sizes (100x100 pixels minimum). High contrast against transparent or solid color background. Simplified details that remain recognizable when scaled down. 4K.</div>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-label">STICKER</span> Cut-Out Style</h3>
+    <div class="prompt-code">[Character name] in sticker-ready format. Bold, clean outlines. Character in playful pose with dynamic angle. White border around character for cut-out visibility.
+
+Style: flat vector aesthetic with subtle shading. Colors: brand palette only, no complex gradients. Must be recognizable as a sticker/cut-out design. Transparent background.</div>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-label">BADGE</span> Logo/Emblem Style</h3>
+    <div class="prompt-code">[Character name] designed for badge/logo use. Character bust portrait with decorative border elements. Style: modern badge/emblem aesthetic.
+
+Circular or shield composition. Bold colors, clean lines, high contrast. Must work in monochrome as well as full color. Include text space for branding if needed. Professional badge manufacturing specifications.</div>
+  </div>
+</section>
+
+<!-- SECTION 6: COPY FORMULAS -->
+<section class="prompt-page" id="copy-formulas">
+  <div class="section-header">
+    <span class="section-num">Module 6</span>
+    <h2 class="section-title">Copy Formulas & Templates</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p>Professional copy formulas for sales pages, social media, and marketing materials.</p>
+
+  <div class="module-header">
+    <h3>Hero Section Formulas</h3>
+    <p>Use these formulas to create compelling headlines and subheadlines</p>
+  </div>
+
+  <div class="usage-guide">
+    <h4>Headline Formula</h4>
+    <p style="font-size: 14pt; color: #16213e; font-weight: 600; margin: 0;">Get [specific outcome] without [main frustration]</p>
+    <p style="margin-top: 15px;">Example: "Get viral AI content without spending hours on video production"</p>
+  </div>
+
+  <div class="usage-guide">
+    <h4>Subheadline Formula</h4>
+    <p style="font-size: 12pt; color: #555; margin: 0;">A complete [product type] for [target buyer] who wants to [goal] faster, cleaner, and with less [pain point].</p>
+    <p style="margin-top: 15px;">Example: "A complete character IP system for AI content creators who want to build recognizable brands faster, with less guesswork."</p>
+  </div>
+
+  <div class="module-header">
+    <h3>Problem/Solution Formulas</h3>
+    <p>Frame the transformation your product provides</p>
+  </div>
+
+  <div class="usage-guide">
+    <h4>Problem Statement</h4>
+    <p style="font-weight: 600; color: #1a1a2e;">You are not struggling because you lack [motivation]. You are struggling because you do not have a [clear system/framework/process].</p>
+    <p style="margin-top: 10px;">Then list 3-5 specific pain points in bullet format.</p>
+  </div>
+
+  <div class="usage-guide">
+    <h4>Solution Statement</h4>
+    <p style="font-weight: 600; color: #1a1a2e;">This [product] gives you the [structure/templates/examples/execution steps] to move from [confusion/frustration/overwhelm] to [implementation/results/clarity].</p>
+    <p style="margin-top: 10px;">Then list 3-5 specific outcomes.</p>
+  </div>
+
+  <div class="module-header">
+    <h3>What's Inside Formula</h3>
+    <p>Format for presenting product deliverables</p>
+  </div>
+
+  <div class="usage-guide">
+    <h4>Per-Deliverable Format</h4>
+    <p style="font-weight: 600; color: #1a1a2e;">[File Name]</p>
+    <p>Use this to [specific job the file performs]. Includes [specific items].</p>
+    <p style="color: #666; font-size: 9pt;">Example: "30-Day Execution Checklists — Use this to stay on track each day. Includes 100+ actionable items across 4 weeks."</p>
+  </div>
+
+  <div class="module-header">
+    <h3>Who This Is For Formula</h3>
+    <p>Define your ideal customer clearly</p>
+  </div>
+
+  <div class="usage-guide">
+    <h4>This is built for:</h4>
+    <ul style="margin: 10px 0; padding-left: 20px;">
+      <li>[Persona 1] who needs [need]</li>
+      <li>[Persona 2] who wants [outcome]</li>
+      <li>[Persona 3] who is tired of [pain]</li>
+    </ul>
+    <h4 style="margin-top: 20px;">This is not for:</h4>
+    <ul style="margin: 10px 0; padding-left: 20px;">
+      <li>People looking for [overnight results/guaranteed success]</li>
+      <li>People who will not [customize templates/take action]</li>
+      <li>People expecting [done-for-you consulting/services]</li>
+    </ul>
+  </div>
+
+  <div class="module-header">
+    <h3>Email Subject Line Formulas</h3>
+    <p>High-open rate email subject templates</p>
+  </div>
+
+  <div class="quick-ref-grid">
+    <div class="grid-card">
+      <h5>The Number Hook</h5>
+      <p>"[X] things about [topic] nobody tells you"</p>
+    </div>
+    <div class="grid-card">
+      <h5>The Curiosity Gap</h5>
+      <p>"The real reason [common belief] is wrong"</p>
+    </div>
+    <div class="grid-card">
+      <h5>The Quick Win</h5>
+      <p>"[X]-minute fix for [specific problem]"</p>
+    </div>
+    <div class="grid-card">
+      <h5>The Story Hook</h5>
+      <p>"I used to [struggle], then I discovered [solution]"</p>
+    </div>
+    <div class="grid-card">
+      <h5>The Question</h5>
+      <p>"Are you making this [common mistake]?"</p>
+    </div>
+    <div class="grid-card">
+      <h5>The Contrast</h5>
+      <p>"[Before] vs. [After]: Your [transformation]"</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: VIDEO PROMPTS -->
+<section class="prompt-page" id="video-prompts">
+  <div class="section-header">
+    <span class="section-num">Module 7</span>
+    <h2 class="section-title">Video Generation Prompts</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p>Prompts optimized for AI video generation tools (Sora, Kling, Pika, Runway)</p>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-label">INTRO VIDEO</span> Opening Animation</h3>
+    <div class="prompt-code">[Character name] enters frame from left, walking confidently toward camera. Expression: warm professional smile, eye contact with viewer.
+
+Camera: slow push in, starting wide and tightening on face. Background: branded workspace with subtle motion elements. Lighting: cinematic with soft key light. Duration: 5-8 seconds. Style: professional, approachable, engaging.
+
+--motion-intensity medium --quality high</div>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-label">EXPLAINER</span> Teaching Animation</h3>
+    <div class="prompt-code">[Character name] in animated tutorial setting. Standing beside floating holographic screen displaying [topic]. Hands animated in explanatory gestures. Expression: engaged teacher mode, patient and clear.
+
+Camera: slow pan, showing character and screen together. Background: tech workspace with ambient motion. Style: modern, professional, educational. Motion should enhance understanding, not distract.
+
+--motion-intensity low --quality high --duration medium</div>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-label">TRANSITION</span> Scene Change</h3>
+    <div class="prompt-code">[Character name] transitions from one setting to another. First: [starting environment]. Camera moves through subtle portal effect. Character maintains consistent appearance throughout.
+
+Style: smooth, professional, brand-consistent. Use for episode transitions, topic changes, or scene shifts. Keep character facing camera during transition. Duration: 3-5 seconds.
+
+--motion-intensity medium --smooth-transition</div>
+  </div>
+
+  <div class="prompt-card">
+    <h3><span class="prompt-label">REACTION</span> Emotional Response</h3>
+    <div class="prompt-code">[Character name] reacts to [stimulus/event]. Expression changes from neutral to [emotion - excited/impressed/curious]. Natural body language shift.
+
+Camera: medium close-up, focused on face. Background: consistent branded setting. Style: authentic, relatable reaction. Duration: 3-5 seconds, loop-friendly.
+
+--motion-intensity high --natural-motion --quality high</div>
+  </div>
+</section>
+
+</body>
+</html>

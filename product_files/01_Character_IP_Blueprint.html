@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character IP Blueprint — AI Information & Automation Creator Edition</title>
+<style>
+@page {
+  size: A4 portrait;
+  margin: 14mm 12mm;
+}
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #1a1a2e;
+  background: #fff;
+  font-size: 10pt;
+  line-height: 1.6;
+}
+.cover {
+  min-height: 260mm;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #fff;
+  padding: 40mm 20mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  page-break-after: always;
+}
+.cover .tag {
+  font-size: 9pt;
+  letter-spacing: 3px;
+  color: #e94560;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.cover h1 {
+  font-size: 32pt;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 20px 0;
+  color: #fff;
+}
+.cover .subtitle {
+  font-size: 14pt;
+  color: #a0a0b0;
+  margin: 0 0 40px 0;
+  max-width: 400px;
+}
+.cover-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 60px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+.meta-stats {
+  display: flex;
+  gap: 40px;
+}
+.meta-stat .num {
+  font-size: 28pt;
+  font-weight: 700;
+  color: #e94560;
+}
+.meta-stat .lbl {
+  font-size: 8pt;
+  color: #a0a0b0;
+  letter-spacing: 2px;
+}
+.cover-info {
+  font-size: 9pt;
+  color: #a0a0b0;
+  text-align: right;
+  line-height: 1.8;
+}
+.toc {
+  padding: 30mm 20mm;
+  page-break-after: always;
+}
+.toc h2 {
+  font-size: 18pt;
+  color: #1a1a2e;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e94560;
+}
+.toc-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 11pt;
+}
+.toc-item .dots {
+  flex: 1;
+  border-bottom: 1px dotted #ccc;
+  margin: 0 10px;
+  position: relative;
+  top: -5px;
+}
+.section {
+  padding: 30mm 20mm;
+  page-break-after: always;
+}
+.section-header {
+  margin-bottom: 30px;
+}
+.section-num {
+  font-size: 9pt;
+  letter-spacing: 2px;
+  color: #e94560;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 8px;
+}
+h2.section-title {
+  font-size: 22pt;
+  color: #1a1a2e;
+  margin: 0 0 15px 0;
+  line-height: 1.3;
+}
+.section-line {
+  width: 60px;
+  height: 3px;
+  background: #e94560;
+}
+h3 {
+  font-size: 14pt;
+  color: #16213e;
+  margin: 25px 0 15px 0;
+}
+h4 {
+  font-size: 12pt;
+  color: #0f3460;
+  margin: 20px 0 10px 0;
+}
+p {
+  margin: 0 0 15px 0;
+  text-align: justify;
+}
+ul, ol {
+  margin: 0 0 20px 0;
+  padding-left: 20px;
+}
+li {
+  margin-bottom: 8px;
+}
+.highlight-box {
+  background: linear-gradient(135deg, #e94560 0%, #0f3460 100%);
+  color: #fff;
+  padding: 25px;
+  border-radius: 8px;
+  margin: 25px 0;
+}
+.highlight-box h3 {
+  color: #fff;
+  margin-top: 0;
+}
+.tip-box {
+  background: #f0f4ff;
+  border-left: 4px solid #0f3460;
+  padding: 20px;
+  margin: 20px 0;
+}
+.tip-box .label {
+  font-weight: 700;
+  color: #0f3460;
+  font-size: 9pt;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.week-card {
+  background: #fff;
+  border: 2px solid #e94560;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 20px 0;
+}
+.week-card .week-num {
+  font-size: 9pt;
+  color: #e94560;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.week-card h3 {
+  margin: 10px 0;
+  color: #1a1a2e;
+}
+.day-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin: 20px 0;
+}
+.day-cell {
+  background: #f8f9fa;
+  border-radius: 6px;
+  padding: 10px 8px;
+  text-align: center;
+  font-size: 8pt;
+}
+.day-cell .day-num {
+  font-weight: 700;
+  color: #e94560;
+  font-size: 10pt;
+  display: block;
+}
+.prompt-box {
+  background: #1a1a2e;
+  color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  font-family: 'Monaco', 'Menlo', monospace;
+  font-size: 9pt;
+  margin: 15px 0;
+  line-height: 1.8;
+}
+.step-list {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+}
+.step-list li {
+  counter-increment: step;
+  padding-left: 40px;
+  position: relative;
+  margin-bottom: 15px;
+}
+.step-list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  background: #e94560;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12pt;
+}
+.quote-box {
+  background: #fff;
+  border: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  padding: 30px;
+  border-radius: 12px;
+  margin: 30px 0;
+  text-align: center;
+}
+.quote-box .quote {
+  font-size: 16pt;
+  font-style: italic;
+  color: #1a1a2e;
+  margin-bottom: 15px;
+}
+.quote-box .author {
+  color: #e94560;
+  font-weight: 600;
+}
+.checklist {
+  list-style: none;
+  padding: 0;
+}
+.checklist li {
+  padding: 10px 0 10px 30px;
+  position: relative;
+  border-bottom: 1px solid #eee;
+}
+.checklist li::before {
+  content: "☐";
+  position: absolute;
+  left: 0;
+  font-size: 14pt;
+  color: #e94560;
+}
+.table-simple {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 9pt;
+}
+.table-simple th, .table-simple td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+.table-simple th {
+  background: #1a1a2e;
+  color: #fff;
+  font-weight: 600;
+}
+.table-simple tr:nth-child(even) {
+  background: #f8f9fa;
+}
+.footer {
+  position: fixed;
+  bottom: 10mm;
+  left: 20mm;
+  right: 20mm;
+  font-size: 8pt;
+  color: #999;
+  text-align: center;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<section class="cover">
+  <span class="tag">Digital Product Blueprint</span>
+  <h1>Character IP Blueprint</h1>
+  <p class="subtitle">Build a Scalable, Consistent Character Universe for AI Information & Automation Content Creation — Complete 4-Week Execution System</p>
+  <div class="cover-meta">
+    <div class="meta-stats">
+      <div class="meta-stat"><div class="num">30</div><div class="lbl">DAYS</div></div>
+      <div class="meta-stat"><div class="num">12</div><div class="lbl">EPISODES</div></div>
+      <div class="meta-stat"><div class="num">3</div><div class="lbl">PRICING TIERS</div></div>
+    </div>
+    <div class="cover-info">
+      Character IP Blueprint<br/>
+      AI Information & Automation Creator Edition<br/>
+      Version 1.0 · 2026
+    </div>
+  </div>
+</section>
+
+<!-- TABLE OF CONTENTS -->
+<section class="toc">
+  <h2>Table of Contents</h2>
+  <div class="toc-item"><span>Introduction: Why Character IP Wins</span><span class="dots"></span><span>4</span></div>
+  <div class="toc-item"><span>Week 1: Lock Consistency</span><span class="dots"></span><span>6</span></div>
+  <div class="toc-item"><span>Week 2: Batch Production</span><span class="dots"></span><span>10</span></div>
+  <div class="toc-item"><span>Week 3: Funnel & Launch</span><span class="dots"></span><span>14</span></div>
+  <div class="toc-item"><span>Week 4: Monetization</span><span class="dots"></span><span>18</span></div>
+  <div class="toc-item"><span>Seed Prompts & Templates</span><span class="dots"></span><span>22</span></div>
+  <div class="toc-item"><span>Appendix: Resources & Tools</span><span class="dots"></span><span>26</span></div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="section" id="intro">
+  <div class="section-header">
+    <span class="section-num">Introduction</span>
+    <h2 class="section-title">Why Character IP Wins in AI Content</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="quote-box">
+    <p class="quote">"The most valuable real estate in AI content isn't the information — it's the trust, recognition, and emotional connection your audience has with YOUR brand identity."</p>
+    <p class="author">— Character IP Blueprint</p>
+  </div>
+
+  <h3>The Problem with Anonymous AI Content</h3>
+  <p>In a sea of AI tutorials, automation guides, and information products, anonymous creators struggle to:</p>
+  <ul>
+    <li>Build lasting audience recognition across platforms</li>
+    <li>Command premium pricing for their expertise</li>
+    <li>Create merchandise and licensing opportunities</li>
+    <li>Differentiate from the thousands of similar content creators</li>
+    <li>Scale content production without brand inconsistency</li>
+  </ul>
+
+  <h3>The Character IP Solution</h3>
+  <p>A signature character/persona creates:</p>
+  <ul>
+    <li><strong>Instant Recognition:</strong> Your visual identity becomes a shortcut to trust</li>
+    <li><strong>Emotional Connection:</strong> Characters create memorable, relatable experiences</li>
+    <li><strong>Merchandise Potential:</strong> A strong IP opens doors to physical products</li>
+    <li><strong>Licensing Revenue:</strong> Your character can live across platforms and products</li>
+    <li><strong>Content Scalability:</strong> A consistent system enables rapid batch production</li>
+  </ul>
+
+  <div class="highlight-box">
+    <h3>What This Blueprint Gives You</h3>
+    <ul style="margin-bottom:0">
+      <li>A complete 30-day execution system</li>
+      <li>Lock-tight character consistency prompts</li>
+      <li>12-episode narrative framework</li>
+      <li>Digital product architecture templates</li>
+      <li>Sales funnel and squeeze page strategy</li>
+      <li>Multi-channel distribution playbook</li>
+    </ul>
+  </div>
+
+  <h3>Who This Is For</h3>
+  <p>This blueprint is designed for:</p>
+  <ul>
+    <li>AI content creators wanting to build a recognizable brand</li>
+    <li>Automation consultants seeking to monetize expertise</li>
+    <li>Tech educators building scalable content systems</li>
+    <li>Entrepreneurs launching AI-focused digital products</li>
+  </ul>
+
+  <div class="tip-box">
+    <p class="label">Important Note</p>
+    <p style="margin:0">This blueprint does not promise overnight success or guaranteed income. Results depend on your effort, market conditions, and execution quality. What it provides is a proven system — you bring the dedication.</p>
+  </div>
+</section>
+
+<!-- WEEK 1 -->
+<section class="section" id="week1">
+  <div class="section-header">
+    <span class="section-num">Week 1</span>
+    <h2 class="section-title">Lock Consistency: Days 1-7</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p>Week 1 is about foundation. You will establish a highly distinct character that can be reproduced perfectly across hundreds of variations — maintaining spatial consistency, costume details, and facial recognition.</p>
+
+  <div class="week-card">
+    <p class="week-num">Days 1-3: Character Concept Development</p>
+    <h3>Define Your AI Character Identity</h3>
+  </div>
+
+  <h3>Step 1: Choose Your Character Archetype</h3>
+  <p>Select an archetype that aligns with AI information and automation:</p>
+  <table class="table-simple">
+    <tr><th>Archetype</th><th>Personality Traits</th><th>Best For</th></tr>
+    <tr><td>The Architect</td><td>Methodical, precise, builder</td><td>Automation workflows, system design</td></tr>
+    <tr><td>The Explainer</td><td>Patient, clear, educational</td><td>Tutorials, how-to content</td></tr>
+    <tr><td>The Futurist</td><td>Visionary, bold, cutting-edge</td><td>AI trends, predictions</td></tr>
+    <tr><td>The Troubleshooter</td><td>Analytical, problem-solver</td><td>Debugging, solutions</td></tr>
+    <tr><td>The Connector</td><td>Social, networker, hub</td><td>Tools, integrations</td></tr>
+  </table>
+
+  <h3>Step 2: Design Your Visual Identity</h3>
+  <p>Create a character with these consistent elements:</p>
+  <ol class="step-list">
+    <li><strong>Silhouette:</strong> A recognizable shape that reads at any size (icon, thumbnail, merchandise)</li>
+    <li><strong>Color Palette:</strong> 3-4 primary colors that define your brand (avoid overused AI blue)</li>
+    <li><strong>Signature Element:</strong> One unique detail (glasses, accessory, design motif) that is unmistakably yours</li>
+    <li><strong>Face Consistency:</strong> Establish eye shape, expression range, and facial ratios that remain stable</li>
+    <li><strong>Costume/Attire:</strong> Define your character's standard outfit and any consistent variations</li>
+  </ol>
+
+  <div class="tip-box">
+    <p class="label">Pro Tip</p>
+    <p style="margin:0">Avoid overly complex designs. Your character must be recognizable when scaled down to 64x64 pixels. Test readability at multiple sizes before finalizing.</p>
+  </div>
+
+  <h3>Step 3: Build Your Seed Prompt Library</h3>
+  <p>Create reusable prompts that guarantee consistency:</p>
+
+  <div class="prompt-box">
+&lt;seed-character&gt;<br/>
+A [archetype description] AI expert character with [visual details]. The character has [distinctive features], wears [clothing], and carries [accessory]. Always maintains [expression style], [pose style], and [background preference].<br/>
+&lt;/seed-character&gt;<br/><br/>
+&lt;face-consistency&gt;<br/>
+[Character name] facial structure: [eye shape], [nose shape], [mouth style], [skin tone], [proportions]. All generations must maintain these exact ratios with maximum variation tolerance of [X]%.<br/>
+&lt;/face-consistency&gt;<br/><br/>
+&lt;spatial-reference&gt;<br/>
+[Character name] body measurements: [head-to-body ratio], [shoulder width], [arm length]. Reference points: [key landmarks]. Always position character within [specific zone] of frame.<br/>
+&lt;/spatial-reference&gt;
+  </div>
+
+  <h3>Days 4-5: Test and Lock Consistency</h3>
+  <p>Generate 50+ variations to stress-test your prompts:</p>
+  <ul class="checklist">
+    <li>Generate 10 variations with different expressions (happy, focused, surprised, explaining)</li>
+    <li>Generate 10 variations with different poses (standing, gesturing, seated, walking)</li>
+    <li>Generate 10 variations in different settings (office, tech lab, outdoor, abstract)</li>
+    <li>Generate 10 variations with different clothing/accessories</li>
+    <li>Generate 10 variations at different angles (front, 3/4, profile, bird's eye)</li>
+  </ul>
+
+  <h3>Day 6-7: Document Your Style Guide</h3>
+  <p>Create a reference document that includes:</p>
+  <ul>
+    <li>DOs and DON'Ts for your character</li>
+    <li>Approved color hex codes</li>
+    <li>Reference images (at least 20 approved poses/expressions)</li>
+    <li>Prompt templates for common scenarios</li>
+    <li>Brand voice and personality guidelines</li>
+  </ul>
+
+  <div class="highlight-box">
+    <h3>Week 1 Deliverables</h3>
+    <ul style="margin-bottom:0">
+      <li>✓ Character concept document (archetype, visual design, personality)</li>
+      <li>✓ Seed prompt library (10+ reusable prompt templates)</li>
+      <li>✓ Consistency test results (50+ validated variations)</li>
+      <li>✓ Character style guide (DOs, DON'Ts, references)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- WEEK 2 -->
+<section class="section" id="week2">
+  <div class="section-header">
+    <span class="section-num">Week 2</span>
+    <h2 class="section-title">Batch Production: Days 8-14</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p>Now that your character is locked, it's time to build content at scale. Week 2 focuses on creating a cohesive 12-part series with strong hooks and retention mechanics.</p>
+
+  <div class="week-card">
+    <p class="week-num">Days 8-10: Script the 12-Part Series</p>
+    <h3>Create a Cohesive Narrative Framework</h3>
+  </div>
+
+  <h3>The Retention Framework</h3>
+  <p>Each episode must follow this structure:</p>
+  <table class="table-simple">
+    <tr><th>Element</th><th>Duration</th><th>Purpose</th></tr>
+    <tr><td>Hook (0-3 sec)</td><td>3 seconds</td><td>Stop the scroll, create curiosity</td></tr>
+    <tr><td>Problem Statement</td><td>5-10 seconds</td><td>Relate to audience pain point</td></tr>
+    <tr><td>Character Introduction</td><td>5 seconds</td><td>Brand reinforcement</td></tr>
+    <tr><td>Solution Reveal</td><td>30-60 seconds</td><td>Core educational content</td></tr>
+    <tr><td>Demo/Example</td><td>60-120 seconds</td><td>Show, don't tell</td></tr>
+    <tr><td>Call to Action</td><td>5-10 seconds</td><td>Engage, follow, or click</td></tr>
+  </table>
+
+  <h3>The 12-Part Series Outline</h3>
+  <ol class="step-list">
+    <li><strong>Episode 1:</strong> "Why [Your Niche] is Changing Forever" — Position yourself as the authority</li>
+    <li><strong>Episode 2:</strong> "The #1 Mistake Beginners Make" — Problem-focused, high engagement</li>
+    <li><strong>Episode 3:</strong> "My Secret System (Full Walkthrough)" — Value delivery, trust building</li>
+    <li><strong>Episode 4:</strong> "Common Questions Answered" — Community engagement, FAQ format</li>
+    <li><strong>Episode 5:</strong> "Before vs. After Transformation" — Proof, testimonials</li>
+    <li><strong>Episode 6:</strong> "Mistakes I Made (So You Don't Have To)" — Relatability, authority</li>
+    <li><strong>Episode 7:</strong> "The Tool Everyone's Talking About" — Trend coverage, timeliness</li>
+    <li><strong>Episode 8:</strong> "Quick Wins You Can Implement Today" — Immediate value, shareability</li>
+    <li><strong>Episode 9:</strong> "Deep Dive: Advanced Technique" — Expertise demonstration</li>
+    <li><strong>Episode 10:</strong> "Community Highlights" — Social proof, belonging</li>
+    <li><strong>Episode 11:</strong> "Predictions for [Next Quarter]" — Thought leadership</li>
+    <li><strong>Episode 12:</strong> "Your Complete Roadmap" — Lead magnet for digital product</li>
+  </ol>
+
+  <h3>Days 11-12: Batch Generate Video Elements</h3>
+  <p>Use your locked character prompts to batch-produce:</p>
+  <ul>
+    <li><strong>Intro/Outro Clips:</strong> 5 variations for different series</li>
+    <li><strong>Character Reaction Shots:</strong> 20+ expressions and reactions</li>
+    <li><strong>Explainer Animations:</strong> Character in various teaching poses</li>
+    <li><strong>Background Assets:</strong> 10+ branded backgrounds and scenes</li>
+    <li><strong>Transition Elements:</strong> Branded motion graphics</li>
+  </ul>
+
+  <div class="prompt-box">
+&lt;batch-intro-template&gt;<br/>
+[Character name] in [pose] position, facing [direction], in [setting with brand elements]. Camera angle: [specific angle]. Expression: [engaged, welcoming]. Lighting: [brand lighting style]. Motion: [entrance animation type]. 4K, [brand color grading].<br/>
+&lt;/batch-intro-template&gt;
+  </div>
+
+  <h3>Day 13-14: Audio and Voice</h3>
+  <p>Create your audio assets:</p>
+  <ul>
+    <li><strong>Voice Clone:</strong> Record 30 minutes of clean audio for voice cloning services</li>
+    <li><strong>Sound Library:</strong> Curate 20+ sound effects that match your brand</li>
+    <li><strong>Music Bed:</strong> License 5-10 tracks in your brand's mood/style</li>
+    <li><strong>Audio Templates:</strong> Create reusable audio stingers and transitions</li>
+  </ul>
+
+  <div class="tip-box">
+    <p class="label">Production Tip</p>
+    <p style="margin:0">Batch all similar tasks together. Generate all intros first, then all outros, then all reactions. This reduces context-switching and maintains consistency in your creative workflow.</p>
+  </div>
+
+  <div class="highlight-box">
+    <h3>Week 2 Deliverables</h3>
+    <ul style="margin-bottom:0">
+      <li>✓ Complete 12-episode script with hooks and retention mechanics</li>
+      <li>✓ 50+ batch-generated character visual assets</li>
+      <li>✓ 5+ intro/outro variations</li>
+      <li>✓ Audio library (voice, SFX, music beds)</li>
+      <li>✓ Editing templates for rapid production</li>
+    </ul>
+  </div>
+</section>
+
+<!-- WEEK 3 -->
+<section class="section" id="week3">
+  <div class="section-header">
+    <span class="section-num">Week 3</span>
+    <h2 class="section-title">Funnel & Launch: Days 15-21</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p>Time to build your digital product and landing page. Week 3 transforms your content system into a monetizable asset with a high-converting sales funnel.</p>
+
+  <div class="week-card">
+    <p class="week-num">Days 15-17: Digital Product Architecture</p>
+    <h3>Build a High-Utility Companion Product</h3>
+  </div>
+
+  <h3>Product Positioning Framework</h3>
+  <p>Your digital product should solve a specific problem:</p>
+  <table class="table-simple">
+    <tr><th>Tier</th><th>Price</th><th>Core Deliverable</th><th>Bonus</th></tr>
+    <tr><td>Starter</td><td>$27</td><td>Core system only</td><td>Quick-start guide</td></tr>
+    <tr><td>Professional</td><td>$47</td><td>Complete system + templates</td><td>Checklists + swipe files</td></tr>
+    <tr><td>Agency</td><td>$199</td><td>Professional + white-label</td><td>Commercial license + support</td></tr>
+  </table>
+
+  <h3>Core Product Modules</h3>
+  <ol class="step-list">
+    <li><strong>Module 1: Character IP System</strong> — The foundation you built in Week 1</li>
+    <li><strong>Module 2: Content Production Kit</strong> — Templates and workflows from Week 2</li>
+    <li><strong>Module 3: Distribution Playbook</strong> — Platform-specific strategies</li>
+    <li><strong>Module 4: Monetization Guide</strong> — Pricing, funnels, and scaling</li>
+  </ol>
+
+  <h3>Day 18-19: Build the Squeeze Page</h3>
+  <p>Create a minimalist, high-converting landing page:</p>
+  <ul class="checklist">
+    <li>Hero with compelling headline and character visual</li>
+    <li>Problem/solution positioning (before/after)</li>
+    <li>What's included section with specific deliverables</li>
+    <li>Who this is for section (persona matching)</li>
+    <li>Three-tier pricing cards</li>
+    <li>Testimonial placeholders (collect real testimonials before launch)</li>
+    <li>FAQ section addressing common objections</li>
+    <li>Final CTA with urgency (if applicable)</li>
+  </ul>
+
+  <div class="tip-box">
+    <p class="label">Copy Formula</p>
+    <p style="margin:0"><strong>Headline:</strong> Get [specific outcome] without [main frustration]<br/>
+<strong>Subhead:</strong> A complete [product type] for [target buyer] who wants to [goal] faster, cleaner, and with less guesswork.</p>
+  </div>
+
+  <h3>Day 20-21: Email Capture Setup</h3>
+  <p>Build your email automation flow:</p>
+  <ul>
+    <li><strong>Welcome Sequence:</strong> 3-5 emails delivering immediate value</li>
+    <li><strong>Value-First Approach:</strong> Educate before selling</li>
+    <li><strong>Soft Sell:</strong> Present premium offer after trust is established</li>
+    <li><strong>Urgency Elements:</strong> Time-limited bonuses or pricing</li>
+  </ul>
+
+  <h3>Email Sequence Template</h3>
+  <div class="prompt-box">
+Email 1 (Day 0): "Welcome — Here's where it starts"<br/>
+→ Deliver first value piece, set expectations<br/><br/>
+Email 2 (Day 2): "The biggest mistake..."<br/>
+→ Problem awareness, soft pitch<br/><br/>
+Email 3 (Day 4): "Your quick-start action plan"<br/>
+→ Practical tips, build authority<br/><br/>
+Email 4 (Day 7): "How others have succeeded"<br/>
+→ Social proof, testimonials<br/><br/>
+Email 5 (Day 10): "The opportunity (today only)"<br/>
+→ Sales presentation, clear CTA
+  </div>
+
+  <div class="highlight-box">
+    <h3>Week 3 Deliverables</h3>
+    <ul style="margin-bottom:0">
+      <li>✓ Digital product files (PDF guides, templates, checklists)</li>
+      <li>✓ High-converting squeeze page</li>
+      <li>✓ Email capture setup</li>
+      <li>✓ 5-email value-first sequence</li>
+      <li>✓ Payment processor integration</li>
+    </ul>
+  </div>
+</section>
+
+<!-- WEEK 4 -->
+<section class="section" id="week4">
+  <div class="section-header">
+    <span class="section-num">Week 4</span>
+    <h2 class="section-title">Monetization: Days 22-30</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p>The final week is about distribution and conversion. Launch your content across platforms and activate your self-sustaining growth engine.</p>
+
+  <div class="week-card">
+    <p class="week-num">Days 22-25: Multi-Channel Distribution</p>
+    <h3>Deploy Across Platforms Strategically</h3>
+  </div>
+
+  <h3>Platform Strategy Matrix</h3>
+  <table class="table-simple">
+    <tr><th>Platform</th><th>Content Type</th><th>Optimal Length</th><th>Posting Frequency</th></tr>
+    <tr><td>YouTube Shorts</td><td>Teasers, hooks</td><td>30-60 sec</td><td>Daily</td></tr>
+    <tr><td>YouTube Long-form</td><td>Full tutorials</td><td>10-20 min</td><td>Weekly</td></tr>
+    <tr><td>TikTok</td><td>Quick tips, trends</td><td>15-60 sec</td><td>Daily</td></tr>
+    <tr><td>Instagram Reels</td><td>Visual content</td><td>15-30 sec</td><td>Daily</td></tr>
+    <tr><td>LinkedIn</td><td>Professional insights</td><td>Short-form posts</td><td>3-5x/week</td></tr>
+    <tr><td>Twitter/X</td><td>Thread, updates</td><td>Tweet threads</td><td>Daily</td></tr>
+  </table>
+
+  <h3>Distribution Workflow</h3>
+  <ol class="step-list">
+    <li><strong>Repurpose System:</strong> 1 long-form piece → 10 short-form clips</li>
+    <li><strong>Platform Adaptation:</strong> Adjust hooks, thumbnails, and captions per platform</li>
+    <li><strong>Consistent Scheduling:</strong> Batch content 2 weeks ahead</li>
+    <li><strong>Analytics Tracking:</strong> Monitor performance across platforms</li>
+    <li><strong>Iteration:</strong> Double down on what works, adjust what doesn't</li>
+  </ol>
+
+  <h3>Days 26-28: Conversion Optimization</h3>
+  <p>Activate your email funnel and optimize conversions:</p>
+  <ul>
+    <li><strong>Launch Sequence:</strong> Soft launch to warm audience first</li>
+    <li><strong>A/B Testing:</strong> Test headlines, pricing, and CTAs</li>
+    <li><strong>Upsell Flow:</strong> Connect Starter → Professional → Agency upgrades</li>
+    <li><strong>Feedback Loop:</strong> Collect buyer testimonials and suggestions</li>
+  </ul>
+
+  <div class="tip-box">
+    <p class="label">Scaling Tip</p>
+    <p style="margin:0">The most effective upgrade path: Offer a "beta tester" price for early buyers in exchange for testimonials and feedback. Use this social proof to launch at full price.</p>
+  </div>
+
+  <h3>Days 29-30: Systems and Automation</h3>
+  <p>Build sustainable systems:</p>
+  <ul class="checklist">
+    <li>Schedule content calendar 30 days ahead</li>
+    <li>Automate email responses and delivery</li>
+    <li>Set up analytics dashboards</li>
+    <li>Document what works for Week 2+ production cycles</li>
+    <li>Plan next quarter's content themes</li>
+  </ul>
+
+  <div class="highlight-box">
+    <h3>Week 4 Deliverables</h3>
+    <ul style="margin-bottom:0">
+      <li>✓ Content deployed on 3+ platforms</li>
+      <li>✓ Email funnel activated</li>
+      <li>✓ First sales (even if modest)</li>
+      <li>✓ Analytics tracking in place</li>
+      <li>✓ 30-day production calendar</li>
+      <li>✓ Repeatable systems for ongoing operation</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SEED PROMPTS -->
+<section class="section" id="prompts">
+  <div class="section-header">
+    <span class="section-num">Seed Prompts</span>
+    <h2 class="section-title">Character Generation Templates</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <h3>Base Character Seed Prompt</h3>
+  <div class="prompt-box">
+[Character Name], a highly skilled AI automation expert with [distinctive physical features]. The character has [eye color/shape], [hair style/color], and [notable features like glasses, beard, etc.]. Always wears [clothing description] in [brand colors: hex codes]. Expression: [primary expression style]. Pose: [typical pose]. Background: [brand-consistent setting]. Lighting: [characteristic lighting setup]. Aspect ratio: 16:9, 4K resolution, professional photography style with [color grading preference].
+  </div>
+
+  <h3>Expression Variation Prompts</h3>
+  <div class="prompt-box">
+[Character Name] showing [expression: excited/focused/curious/teaching/thinking]. Eyes [eye expression details]. Hands [gesture details]. Background: [same brand background]. Same lighting and quality as base seed. Generate variations #1-#10 maintaining perfect facial consistency.
+  </div>
+
+  <h3>Pose and Action Prompts</h3>
+  <div class="prompt-box">
+[Character Name] [action: explaining/demonstrating/presenting/thinking]. Full body visible, [pose description]. In front of [brand background with elements]. Same character consistency as seed image. Professional studio lighting with [brand color temperature].
+  </div>
+
+  <h3>Background Consistency Prompt</h3>
+  <div class="prompt-box">
+[Character Name]'s signature workspace: [detailed background description including desk setup, monitors, lighting rig, brand elements, color scheme in brand colors]. Elements to maintain: [specific details]. This background must be used consistently across all [Character Name] content.
+  </div>
+
+  <h3>Merchandise-Ready Prompt</h3>
+  <div class="prompt-box">
+[Character Name] on clean white background, isolated. Character facing [direction], [pose], wearing [outfit]. High detail, suitable for merchandise printing (t-shirts, mugs, stickers). Transparent PNG output. No shadows, no additional elements. Maintain exact facial and costume consistency with brand reference.
+  </div>
+</section>
+
+<!-- APPENDIX -->
+<section class="section" id="appendix">
+  <div class="section-header">
+    <span class="section-num">Appendix</span>
+    <h2 class="section-title">Resources & Tools</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <h3>Image Generation Tools</h3>
+  <table class="table-simple">
+    <tr><th>Tool</th><th>Best For</th><th>Consistency Rating</th></tr>
+    <tr><td>Midjourney</td><td>High-quality illustrations</td><td>Very High (with seed prompts)</td></tr>
+    <tr><td>DALL-E 3</td><td>Quick iterations</td><td>High</td></tr>
+    <tr><td>Stable Diffusion</td><td>Custom fine-tuning</td><td>High (with LoRA)</td></tr>
+    <tr><td>Flux</td><td>Photorealistic</td><td>High</td></tr>
+  </table>
+
+  <h3>Video Generation Tools</h3>
+  <table class="table-simple">
+    <tr><th>Tool</th><th>Best For</th><th>Quality</th></tr>
+    <tr><td>Sora</td><td>Long-form coherence</td><td>Highest</td></tr>
+    <tr><td>Kling</td><td>Quick turnaround</td><td>High</td></tr>
+    <tr><td>Pika</td><td>Animation style</td><td>High</td></tr>
+    <tr><td>Runway</td><td>Professional output</td><td>Very High</td></tr>
+  </table>
+
+  <h3>Voice Cloning Services</h3>
+  <ul>
+    <li><strong>ElevenLabs:</strong> High-quality voice cloning with emotion control</li>
+    <li><strong>Resemble.ai:</strong> Quick setup, good quality</li>
+    <li><strong>Descript:</strong> Built-in editing with voice clone</li>
+  </ul>
+
+  <h3>Platform-Specific Tools</h3>
+  <ul>
+    <li><strong>Scheduling:</strong> Later, Buffer, Hypefury</li>
+    <li><strong>Video Editing:</strong> CapCut, Premiere Pro, DaVinci Resolve</li>
+    <li><strong>Thumbnail:</strong> Canva, Photoshop, Figma</li>
+    <li><strong>Email:</strong> ConvertKit, Mailchimp, Systeme.io</li>
+    <li><strong>Sales Page:</strong> Leadpages, Carrd, Gumroad</li>
+  </ul>
+
+  <h3>Next Steps After This Blueprint</h3>
+  <ol class="step-list">
+    <li><strong>Week 1:</strong> Complete character design and prompt library</li>
+    <li><strong>Week 2:</strong> Batch produce 12 episodes + supporting assets</li>
+    <li><strong>Week 3:</strong> Build digital product and squeeze page</li>
+    <li><strong>Week 4:</strong> Launch and begin distribution</li>
+  </ol>
+
+  <div class="highlight-box">
+    <h3>Remember</h3>
+    <p style="margin:0">Consistency beats perfection. Start before you're ready. Ship before it's polished. Your first version will be imperfect — that's expected.迭代迭代迭代. Ship before it's perfect.</p>
+  </div>
+
+  <div class="quote-box">
+    <p class="quote">"The best time to start was yesterday. The second best time is now."</p>
+    <p class="author">— Chinese Proverb</p>
+  </div>
+</section>
+
+</body>
+</html>

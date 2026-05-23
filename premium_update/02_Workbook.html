@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character IP Blueprint — Workbook & Exercises</title>
+<style>
+@page {
+  size: A4 portrait;
+  margin: 14mm 12mm;
+}
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #1a1a2e;
+  background: #fff;
+  font-size: 10pt;
+  line-height: 1.6;
+}
+.cover {
+  min-height: 260mm;
+  background: linear-gradient(135deg, #e94560 0%, #1a1a2e 100%);
+  color: #fff;
+  padding: 40mm 20mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  page-break-after: always;
+}
+.cover .tag {
+  font-size: 9pt;
+  letter-spacing: 3px;
+  color: #ffd700;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.cover h1 {
+  font-size: 28pt;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 20px 0;
+  color: #fff;
+}
+.cover .subtitle {
+  font-size: 13pt;
+  color: rgba(255,255,255,0.85);
+  margin: 0 0 40px 0;
+  max-width: 400px;
+}
+.exercise-page {
+  padding: 30mm 20mm;
+  page-break-after: always;
+}
+.section-header {
+  margin-bottom: 30px;
+}
+.section-num {
+  font-size: 9pt;
+  letter-spacing: 2px;
+  color: #e94560;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 8px;
+}
+h2.section-title {
+  font-size: 18pt;
+  color: #1a1a2e;
+  margin: 0 0 15px 0;
+  line-height: 1.3;
+}
+.section-line {
+  width: 60px;
+  height: 3px;
+  background: #e94560;
+}
+.exercise-box {
+  background: #fff;
+  border: 3px solid #e94560;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 25px 0;
+}
+.exercise-box h3 {
+  color: #e94560;
+  margin: 0 0 15px 0;
+  font-size: 14pt;
+}
+.fill-blank {
+  background: #f0f4ff;
+  border-bottom: 2px solid #0f3460;
+  padding: 10px 15px;
+  margin: 15px 0;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+}
+.fill-blank .label {
+  font-weight: 600;
+  color: #0f3460;
+  margin-right: 15px;
+  white-space: nowrap;
+}
+.fill-blank .line {
+  flex: 1;
+  border-bottom: 1px dashed #999;
+  height: 20px;
+}
+.grid-input {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+.input-cell {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 15px;
+  min-height: 80px;
+}
+.input-cell .cell-label {
+  font-size: 8pt;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+.input-cell .cell-line {
+  border-bottom: 1px dashed #ccc;
+  height: 40px;
+}
+.checkbox-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+.checkbox-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-right: 15px;
+  accent-color: #e94560;
+}
+.priority-scale {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+  justify-content: space-between;
+}
+.priority-option {
+  flex: 1;
+  background: #f8f9fa;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  padding: 15px 10px;
+  text-align: center;
+}
+.priority-option.selected {
+  border-color: #e94560;
+  background: #fff5f7;
+}
+.priority-option .num {
+  font-size: 18pt;
+  font-weight: 700;
+  color: #e94560;
+}
+.priority-option .label {
+  font-size: 8pt;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 5px;
+}
+.timeline {
+  position: relative;
+  padding-left: 40px;
+  margin: 30px 0;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, #e94560, #0f3460);
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -33px;
+  top: 25px;
+  width: 16px;
+  height: 16px;
+  background: #e94560;
+  border-radius: 50%;
+  border: 3px solid #fff;
+}
+.timeline-item .week-label {
+  font-size: 9pt;
+  color: #e94560;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.timeline-item h4 {
+  margin: 8px 0;
+  color: #1a1a2e;
+}
+.prompt-output {
+  background: #1a1a2e;
+  color: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  font-family: 'Monaco', 'Menlo', monospace;
+  font-size: 9pt;
+  line-height: 2;
+  margin: 20px 0;
+}
+.prompt-output .prompt-tag {
+  color: #e94560;
+  font-weight: 700;
+}
+.reflection-question {
+  background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+  color: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+.reflection-question h4 {
+  color: #ffd700;
+  margin: 0 0 10px 0;
+  font-size: 12pt;
+}
+.reflection-question p {
+  color: rgba(255,255,255,0.9);
+  margin: 0;
+}
+.checklist-exercise {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+.checklist-exercise li {
+  padding: 15px 0 15px 40px;
+  position: relative;
+  border-bottom: 1px solid #eee;
+}
+.checklist-exercise li::before {
+  content: "☐";
+  position: absolute;
+  left: 0;
+  font-size: 16pt;
+  color: #e94560;
+}
+.week-marker {
+  background: linear-gradient(135deg, #e94560, #0f3460);
+  color: #fff;
+  padding: 15px 25px;
+  border-radius: 30px;
+  display: inline-block;
+  font-size: 9pt;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 20px 0;
+}
+.success-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+.metric-card {
+  background: #f0f4ff;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+}
+.metric-card .value {
+  font-size: 24pt;
+  font-weight: 700;
+  color: #e94560;
+}
+.metric-card .label {
+  font-size: 9pt;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 5px;
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <span class="tag">Workbook & Exercises</span>
+  <h1>Character IP Blueprint<br/>Workbook</h1>
+  <p class="subtitle">Your Interactive Companion to Building a Scalable Character Universe — Fill in the blanks, complete the exercises, and take action</p>
+  <div style="margin-top: 60px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.3);">
+    <p style="color: rgba(255,255,255,0.7); font-size: 10pt; margin: 0;">
+      Complete all exercises before moving to the next week.<br/>
+      This workbook is your personal implementation guide.
+    </p>
+  </div>
+</section>
+
+<!-- EXERCISE 1: Character Concept -->
+<section class="exercise-page" id="ex1">
+  <div class="section-header">
+    <span class="section-num">Exercise 1</span>
+    <h2 class="section-title">Define Your Character Identity</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="exercise-box">
+    <h3>Part A: Choose Your Archetype</h3>
+    <p>Select the archetype that best fits your personality and content style:</p>
+    <div class="grid-input">
+      <div class="input-cell">
+        <div class="cell-label">Selected Archetype</div>
+        <div class="cell-line"></div>
+      </div>
+      <div class="input-cell">
+        <div class="cell-label">Why This Fits You</div>
+        <div class="cell-line"></div>
+      </div>
+    </div>
+    <p style="font-size: 9pt; color: #666;">Check one: ☐ The Architect ☐ The Explainer ☐ The Futurist ☐ The Troubleshooter ☐ The Connector</p>
+  </div>
+
+  <div class="exercise-box">
+    <h3>Part B: Visual Identity Elements</h3>
+    <div class="fill-blank">
+      <span class="label">Character Name:</span>
+      <span class="line"></span>
+    </div>
+    <div class="fill-blank">
+      <span class="label">Silhouette Style:</span>
+      <span class="line"></span>
+    </div>
+    <div class="grid-input">
+      <div class="input-cell">
+        <div class="cell-label">Primary Color #1</div>
+        <div class="cell-line"></div>
+      </div>
+      <div class="input-cell">
+        <div class="cell-label">Primary Color #2</div>
+        <div class="cell-line"></div>
+      </div>
+      <div class="input-cell">
+        <div class="cell-label">Primary Color #3</div>
+        <div class="cell-line"></div>
+      </div>
+      <div class="input-cell">
+        <div class="cell-label">Accent Color</div>
+        <div class="cell-line"></div>
+      </div>
+    </div>
+    <div class="fill-blank">
+      <span class="label">Signature Element:</span>
+      <span class="line"></span>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <h3>Part C: Face & Expression Consistency</h3>
+    <div class="fill-blank">
+      <span class="label">Eye Shape:</span>
+      <span class="line"></span>
+    </div>
+    <div class="fill-blank">
+      <span class="label">Expression Range:</span>
+      <span class="line"></span>
+    </div>
+    <div class="fill-blank">
+      <span class="label">Standard Pose:</span>
+      <span class="line"></span>
+    </div>
+    <div class="fill-blank">
+      <span class="label">Typical Outfit:</span>
+      <span class="line"></span>
+    </div>
+  </div>
+
+  <div class="reflection-question">
+    <h4>Reflection</h4>
+    <p>Why will your target audience connect with this character design? What makes it memorable in your niche?</p>
+    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; margin-top: 15px;">
+      <div style="height: 60px; border-bottom: 1px dashed rgba(255,255,255,0.3);"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXERCISE 2: Seed Prompt Creation -->
+<section class="exercise-page" id="ex2">
+  <div class="section-header">
+    <span class="section-num">Exercise 2</span>
+    <h2 class="section-title">Build Your Seed Prompt Library</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="exercise-box">
+    <h3>Base Character Seed Prompt</h3>
+    <p>Fill in the template below to create your master seed prompt:</p>
+    <div class="prompt-output">
+&lt;seed-character&gt;<br/>
+A <span style="color: #ffd700;">[archetype]</span> AI expert character with <span style="color: #ffd700;">[visual details]</span>.<br/>
+The character has <span style="color: #ffd700;">[distinctive features]</span>, wears <span style="color: #ffd700;">[clothing]</span>, and carries <span style="color: #ffd700;">[accessory]</span>.<br/>
+Always maintains <span style="color: #ffd700;">[expression style]</span>, <span style="color: #ffd700;">[pose style]</span>, and <span style="color: #ffd700;">[background preference]</span>.<br/>
+&lt;/seed-character&gt;
+    </div>
+    <div class="fill-blank" style="flex-direction: column; align-items: flex-start;">
+      <span class="label">Your Seed Prompt:</span>
+      <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; width: 100%; height: 100px; margin-top: 10px;"></div>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <h3>Expression Variation Prompts</h3>
+    <p>Create 5 expression prompts for your character:</p>
+    <ul class="checklist-exercise">
+      <li>Excited/Enthusiastic: _______________________________________</li>
+      <li>Focused/Concentrating: _______________________________________</li>
+      <li>Explaining/Teaching: _______________________________________</li>
+      <li>Thinking/Problem-solving: _______________________________________</li>
+      <li>Surprised/Impressed: _______________________________________</li>
+    </ul>
+  </div>
+
+  <div class="exercise-box">
+    <h3>Pose Templates</h3>
+    <p>Create 5 pose prompts for different content types:</p>
+    <div class="grid-input">
+      <div class="input-cell">
+        <div class="cell-label">Intro/Promo Pose</div>
+        <div class="cell-line"></div>
+      </div>
+      <div class="input-cell">
+        <div class="cell-label">Tutorial Pose</div>
+        <div class="cell-line"></div>
+      </div>
+      <div class="input-cell">
+        <div class="cell-label">Reaction Pose</div>
+        <div class="cell-line"></div>
+      </div>
+      <div class="input-cell">
+        <div class="cell-label">Standing Announcement</div>
+        <div class="cell-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reflection-question">
+    <h4>Test Results</h4>
+    <p>After generating test variations, note which prompts produced the most consistent results:</p>
+    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; margin-top: 15px;">
+      <div style="height: 60px; border-bottom: 1px dashed rgba(255,255,255,0.3);"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXERCISE 3: 12-Part Series Script -->
+<section class="exercise-page" id="ex3">
+  <div class="section-header">
+    <span class="section-num">Exercise 3</span>
+    <h2 class="section-title">Plan Your 12-Part Series</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <span class="week-marker">Days 8-10: Script Development</span>
+
+  <div class="exercise-box">
+    <h3>Episode Planning Template</h3>
+    <p>Fill out this template for each episode:</p>
+    <div class="fill-blank">
+      <span class="label">Episode #:</span>
+      <span class="line"></span>
+    </div>
+    <div class="fill-blank">
+      <span class="label">Title:</span>
+      <span class="line"></span>
+    </div>
+    <div class="grid-input">
+      <div class="input-cell">
+        <div class="cell-label">Hook (first 3 seconds)</div>
+        <div class="cell-line"></div>
+      </div>
+      <div class="input-cell">
+        <div class="cell-label">Target Audience Pain Point</div>
+        <div class="cell-line"></div>
+      </div>
+    </div>
+    <div class="fill-blank">
+      <span class="label">Key Takeaway:</span>
+      <span class="line"></span>
+    </div>
+    <div class="fill-blank">
+      <span class="label">CTA (call to action):</span>
+      <span class="line"></span>
+    </div>
+  </div>
+
+  <h3>Your 12-Part Series Outline</h3>
+  <div class="timeline">
+    <div class="timeline-item">
+      <span class="week-label">Episode 1</span>
+      <h4>Title: _______________________________________</h4>
+      <p>Hook: _______________________________________</p>
+    </div>
+    <div class="timeline-item">
+      <span class="week-label">Episode 2</span>
+      <h4>Title: _______________________________________</h4>
+      <p>Hook: _______________________________________</p>
+    </div>
+    <div class="timeline-item">
+      <span class="week-label">Episode 3</span>
+      <h4>Title: _______________________________________</h4>
+      <p>Hook: _______________________________________</p>
+    </div>
+    <div class="timeline-item">
+      <span class="week-label">... Continue for Episodes 4-12</span>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <h3>Retention Mechanics Checklist</h3>
+    <ul class="checklist-exercise">
+      <li>Strong hook in first 3 seconds ☐</li>
+      <li>Problem clearly stated ☐</li>
+      <li>Character consistently visible ☐</li>
+      <li>Solution delivered clearly ☐</li>
+      <li>Demo or example shown ☐</li>
+      <li>Clear CTA at end ☐</li>
+      <li>Episode ends on curiosity/teaser ☐</li>
+    </ul>
+  </div>
+</section>
+
+<!-- EXERCISE 4: Digital Product Architecture -->
+<section class="exercise-page" id="ex4">
+  <div class="section-header">
+    <span class="section-num">Exercise 4</span>
+    <h2 class="section-title">Design Your Digital Product</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <span class="week-marker">Days 15-17: Product Build</span>
+
+  <div class="exercise-box">
+    <h3>Tier Structure</h3>
+    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+      <tr style="background: #1a1a2e; color: #fff;">
+        <th style="padding: 12px;">Tier</th>
+        <th style="padding: 12px;">Price</th>
+        <th style="padding: 12px;">Core Deliverable</th>
+        <th style="padding: 12px;">Target Buyer</th>
+      </tr>
+      <tr style="background: #f8f9fa;">
+        <td style="padding: 12px;">Starter</td>
+        <td style="padding: 12px;">$______</td>
+        <td style="padding: 12px;">_________________________________</td>
+        <td style="padding: 12px;">_________________________________</td>
+      </tr>
+      <tr style="background: #fff;">
+        <td style="padding: 12px;">Professional</td>
+        <td style="padding: 12px;">$______</td>
+        <td style="padding: 12px;">_________________________________</td>
+        <td style="padding: 12px;">_________________________________</td>
+      </tr>
+      <tr style="background: #f8f9fa;">
+        <td style="padding: 12px;">Agency</td>
+        <td style="padding: 12px;">$______</td>
+        <td style="padding: 12px;">_________________________________</td>
+        <td style="padding: 12px;">_________________________________</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="exercise-box">
+    <h3>Module Planning</h3>
+    <div class="fill-blank">
+      <span class="label">Module 1 Title:</span>
+      <span class="line"></span>
+    </div>
+    <div class="fill-blank">
+      <span class="label">Module 2 Title:</span>
+      <span class="line"></span>
+    </div>
+    <div class="fill-blank">
+      <span class="label">Module 3 Title:</span>
+      <span class="line"></span>
+    </div>
+    <div class="fill-blank">
+      <span class="label">Module 4 Title:</span>
+      <span class="line"></span>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <h3>Lead Magnet (Free Upsell)</h3>
+    <div class="fill-blank">
+      <span class="label">Free Offer Name:</span>
+      <span class="line"></span>
+    </div>
+    <div class="fill-blank">
+      <span class="label">What They Get:</span>
+      <span class="line"></span>
+    </div>
+    <div class="fill-blank">
+      <span class="label">How It Leads to Upgrade:</span>
+      <span class="line"></span>
+    </div>
+  </div>
+
+  <div class="reflection-question">
+    <h4>Market Research</h4>
+    <p>List 3 comparable products and their prices:</p>
+    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; margin-top: 15px;">
+      <p style="margin: 0 0 10px 0;">1. _______________________________________</p>
+      <p style="margin: 0 0 10px 0;">2. _______________________________________</p>
+      <p style="margin: 0;">3. _______________________________________</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXERCISE 5: Distribution Strategy -->
+<section class="exercise-page" id="ex5">
+  <div class="section-header">
+    <span class="section-num">Exercise 5</span>
+    <h2 class="section-title">Multi-Channel Distribution Plan</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <span class="week-marker">Days 22-25: Launch</span>
+
+  <div class="exercise-box">
+    <h3>Platform Prioritization</h3>
+    <p>Rank your top 3 platforms and define content strategy for each:</p>
+    <div class="grid-input">
+      <div class="input-cell">
+        <div class="cell-label">Platform #1</div>
+        <div style="font-weight: 600; margin-bottom: 10px;">________________</div>
+        <div style="font-size: 9pt; color: #666;">Content type: _______________</div>
+        <div style="font-size: 9pt; color: #666;">Post frequency: _______________</div>
+      </div>
+      <div class="input-cell">
+        <div class="cell-label">Platform #2</div>
+        <div style="font-weight: 600; margin-bottom: 10px;">________________</div>
+        <div style="font-size: 9pt; color: #666;">Content type: _______________</div>
+        <div style="font-size: 9pt; color: #666;">Post frequency: _______________</div>
+      </div>
+      <div class="input-cell">
+        <div class="cell-label">Platform #3</div>
+        <div style="font-weight: 600; margin-bottom: 10px;">________________</div>
+        <div style="font-size: 9pt; color: #666;">Content type: _______________</div>
+        <div style="font-size: 9pt; color: #666;">Post frequency: _______________</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <h3>Repurposing Strategy</h3>
+    <p>Map how one piece becomes many:</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+      <tr style="background: #e94560; color: #fff;">
+        <th style="padding: 10px;">Source Content</th>
+        <th style="padding: 10px;">Clip 1</th>
+        <th style="padding: 10px;">Clip 2</th>
+        <th style="padding: 10px;">Clip 3</th>
+      </tr>
+      <tr style="background: #f8f9fa;">
+        <td style="padding: 10px;">Long-form video</td>
+        <td style="padding: 10px;">Hook clip</td>
+        <td style="padding: 10px;">Tip snippet</td>
+        <td style="padding: 10px;">CTA clip</td>
+      </tr>
+      <tr style="background: #fff;">
+        <td style="padding: 10px;">Tutorial episode</td>
+        <td style="padding: 10px;">___________</td>
+        <td style="padding: 10px;">___________</td>
+        <td style="padding: 10px;">___________</td>
+      </tr>
+      <tr style="background: #f8f9fa;">
+        <td style="padding: 10px;">Explainer</td>
+        <td style="padding: 10px;">___________</td>
+        <td style="padding: 10px;">___________</td>
+        <td style="padding: 10px;">___________</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="exercise-box">
+    <h3>Calendar & Scheduling</h3>
+    <p>Plan your first 2 weeks:</p>
+    <ul class="checklist-exercise">
+      <li>Batch content creation day: ________________</li>
+      <li>Schedule upload day 1: ________________</li>
+      <li>Platform posting schedule: ________________</li>
+      <li>Analytics check day: ________________</li>
+    </ul>
+  </div>
+</section>
+
+<!-- EXERCISE 6: Success Metrics -->
+<section class="exercise-page" id="ex6">
+  <div class="section-header">
+    <span class="section-num">Exercise 6</span>
+    <h2 class="section-title">Define Your Success Metrics</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <span class="week-marker">Days 29-30: Systems & Review</span>
+
+  <div class="exercise-box">
+    <h3>Your 30-Day Targets</h3>
+    <div class="success-metrics">
+      <div class="metric-card">
+        <div class="value">___</div>
+        <div class="label">Subscribers</div>
+      </div>
+      <div class="metric-card">
+        <div class="value">___</div>
+        <div class="label">Views</div>
+      </div>
+      <div class="metric-card">
+        <div class="value">___</div>
+        <div class="label">Downloads</div>
+      </div>
+      <div class="metric-card">
+        <div class="value">___</div>
+        <div class="label">Sales</div>
+      </div>
+      <div class="metric-card">
+        <div class="value">___</div>
+        <div class="label">Revenue</div>
+      </div>
+      <div class="metric-card">
+        <div class="value">___</div>
+        <div class="label">Email Signups</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <h3>Weekly Milestones</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="week-label">End of Week 1</span>
+        <h4>Character + Prompts Ready</h4>
+        <p>☐ Character design locked ☐ 50+ test variations ☐ Style guide complete</p>
+      </div>
+      <div class="timeline-item">
+        <span class="week-label">End of Week 2</span>
+        <h4>Batch Production Complete</h4>
+        <p>☐ 12 episodes scripted ☐ 50+ visual assets ☐ Audio library ready</p>
+      </div>
+      <div class="timeline-item">
+        <span class="week-label">End of Week 3</span>
+        <h4>Digital Product Live</h4>
+        <p>☐ Sales page launched ☐ Email funnel active ☐ Payment connected</p>
+      </div>
+      <div class="timeline-item">
+        <span class="week-label">End of Week 4</span>
+        <h4>Distribution Live</h4>
+        <p>☐ 3+ platforms active ☐ First sales ☐ Analytics tracking</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <h3>Reflection & Next Steps</h3>
+    <div class="fill-blank">
+      <span class="label">Biggest Win This Month:</span>
+      <span class="line"></span>
+    </div>
+    <div class="fill-blank">
+      <span class="label">Biggest Challenge:</span>
+      <span class="line"></span>
+    </div>
+    <div class="fill-blank">
+      <span class="label">Lesson Learned:</span>
+      <span class="line"></span>
+    </div>
+    <div class="fill-blank">
+      <span class="label">Next Month's Focus:</span>
+      <span class="line"></span>
+    </div>
+  </div>
+
+  <div class="reflection-question">
+    <h4>Final Commitment</h4>
+    <p>What specific action will you take in the next 24 hours to move this project forward?</p>
+    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; margin-top: 15px;">
+      <div style="height: 60px; border-bottom: 1px dashed rgba(255,255,255,0.3);"></div>
+    </div>
+    <p style="margin-top: 15px; font-size: 10pt;">Signature: _______________ Date: _______________</p>
+  </div>
+</section>
+
+</body>
+</html>

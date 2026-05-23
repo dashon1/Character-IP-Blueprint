@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character IP Blueprint — Execution Checklists</title>
+<style>
+@page {
+  size: A4 portrait;
+  margin: 14mm 12mm;
+}
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #1a1a2e;
+  background: #fff;
+  font-size: 10pt;
+  line-height: 1.6;
+}
+.cover {
+  min-height: 260mm;
+  background: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #1a1a2e 100%);
+  color: #fff;
+  padding: 40mm 20mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  page-break-after: always;
+}
+.cover .tag {
+  font-size: 9pt;
+  letter-spacing: 3px;
+  color: #00d9ff;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.cover h1 {
+  font-size: 28pt;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 20px 0;
+  color: #fff;
+}
+.cover .subtitle {
+  font-size: 13pt;
+  color: rgba(255,255,255,0.85);
+  margin: 0 0 40px 0;
+  max-width: 400px;
+}
+.checklist-page {
+  padding: 30mm 20mm;
+  page-break-after: always;
+}
+.section-header {
+  margin-bottom: 30px;
+}
+.section-num {
+  font-size: 9pt;
+  letter-spacing: 2px;
+  color: #0f3460;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 8px;
+}
+h2.section-title {
+  font-size: 18pt;
+  color: #1a1a2e;
+  margin: 0 0 15px 0;
+  line-height: 1.3;
+}
+.section-line {
+  width: 60px;
+  height: 3px;
+  background: #0f3460;
+}
+.week-header {
+  background: linear-gradient(135deg, #0f3460, #16213e);
+  color: #fff;
+  padding: 20px 25px;
+  border-radius: 12px;
+  margin: 25px 0;
+}
+.week-header h3 {
+  color: #fff;
+  margin: 0 0 5px 0;
+  font-size: 14pt;
+}
+.week-header p {
+  color: rgba(255,255,255,0.8);
+  margin: 0;
+  font-size: 10pt;
+}
+.checklist-block {
+  background: #fff;
+  border: 2px solid #0f3460;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+.checklist-block h4 {
+  background: #0f3460;
+  color: #fff;
+  margin: 0;
+  padding: 15px 20px;
+  font-size: 12pt;
+}
+.checklist-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.checklist-items li {
+  display: flex;
+  align-items: flex-start;
+  padding: 15px 20px;
+  border-bottom: 1px solid #eee;
+}
+.checklist-items li:last-child {
+  border-bottom: none;
+}
+.checkbox {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #0f3460;
+  border-radius: 4px;
+  margin-right: 15px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14pt;
+  color: #0f3460;
+}
+.checkbox.checked {
+  background: #0f3460;
+  color: #fff;
+}
+.item-content {
+  flex: 1;
+}
+.item-content .item-title {
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 5px;
+}
+.item-content .item-detail {
+  font-size: 9pt;
+  color: #666;
+}
+.progress-bar {
+  background: #f0f4ff;
+  border-radius: 20px;
+  height: 8px;
+  margin: 30px 0;
+  overflow: hidden;
+}
+.progress-fill {
+  background: linear-gradient(90deg, #0f3460, #00d9ff);
+  height: 100%;
+  border-radius: 20px;
+  width: 0%;
+}
+.day-section {
+  background: #fff;
+  border-left: 4px solid #00d9ff;
+  padding: 20px;
+  margin: 15px 0;
+}
+.day-section h4 {
+  color: #0f3460;
+  margin: 0 0 10px 0;
+  font-size: 12pt;
+}
+.tip-callout {
+  background: linear-gradient(135deg, #00d9ff 0%, #0f3460 100%);
+  color: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 25px 0;
+}
+.tip-callout h4 {
+  color: #fff;
+  margin: 0 0 10px 0;
+  font-size: 11pt;
+}
+.tip-callout p {
+  margin: 0;
+  font-size: 10pt;
+  opacity: 0.95;
+}
+.sub-checklist {
+  list-style: none;
+  padding-left: 40px;
+  margin: 10px 0;
+}
+.sub-checklist li {
+  padding: 8px 0;
+  border: none;
+}
+.sub-checklist li::before {
+  content: "○";
+  color: #0f3460;
+  margin-right: 10px;
+}
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 8pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-left: 10px;
+}
+.status-badge.day { background: #e94560; color: #fff; }
+.status-badge.done { background: #00d9ff; color: #1a1a2e; }
+.note-box {
+  background: #fff8e6;
+  border: 1px solid #ffd700;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 20px 0;
+}
+.note-box .label {
+  font-weight: 700;
+  color: #b8860b;
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.quick-ref {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+.ref-card {
+  background: #f0f4ff;
+  border-radius: 10px;
+  padding: 15px;
+}
+.ref-card h5 {
+  color: #0f3460;
+  margin: 0 0 8px 0;
+  font-size: 11pt;
+}
+.ref-card p {
+  margin: 0;
+  font-size: 9pt;
+  color: #666;
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <span class="tag">30-Day Execution Checklists</span>
+  <h1>Character IP Blueprint<br/>Checklists</h1>
+  <p class="subtitle">Day-by-Day Action Lists with Checkboxes — Print this and check off as you complete each step</p>
+  <div style="margin-top: 60px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.3);">
+    <p style="color: rgba(255,255,255,0.7); font-size: 10pt; margin: 0;">
+      Four weeks. Thirty days. One consistent character system.<br/>
+      Follow these checklists in order. Don't skip ahead.
+    </p>
+  </div>
+</section>
+
+<!-- WEEK 1 CHECKLIST -->
+<section class="checklist-page" id="week1-checklist">
+  <div class="section-header">
+    <span class="section-num">Week 1</span>
+    <h2 class="section-title">Lock Consistency — Days 1-7</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-fill" style="width: 0%;"></div>
+  </div>
+
+  <div class="week-header">
+    <h3>Days 1-3: Character Concept Development</h3>
+    <p>Establish your character's visual identity and personality framework</p>
+  </div>
+
+  <div class="checklist-block">
+    <h4>Day 1: Foundation <span class="status-badge day">Day 1</span></h4>
+    <ul class="checklist-items">
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Define your target audience</div>
+          <div class="item-detail">Who are you creating content for? What pain points do they have?</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Choose your archetype</div>
+          <div class="item-detail">Select: Architect, Explainer, Futurist, Troubleshooter, or Connector</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Define your character name</div>
+          <div class="item-detail">Make it memorable, searchable, and brandable</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">List distinctive visual features</div>
+          <div class="item-detail">Face shape, hair style, body type, signature accessories</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Choose your color palette</div>
+          <div class="item-detail">3-4 primary colors + 1 accent. Note hex codes.</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Design your silhouette</div>
+          <div class="item-detail">Must be recognizable at 64x64 pixels</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="checklist-block">
+    <h4>Day 2: Seed Prompt Creation <span class="status-badge day">Day 2</span></h4>
+    <ul class="checklist-items">
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Write base character seed prompt</div>
+          <div class="item-detail">Include all visual details, expression style, pose, background</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create face consistency prompt</div>
+          <div class="item-detail">Define exact facial ratios, eye shape, expression range</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Write spatial reference prompt</div>
+          <div class="item-detail">Body measurements, positioning zones, camera angles</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create 5 expression variation prompts</div>
+          <div class="item-detail">Excited, focused, explaining, thinking, surprised</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create 5 pose templates</div>
+          <div class="item-detail">Intro, tutorial, reaction, announcement, seated</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="checklist-block">
+    <h4>Day 3: Consistency Testing <span class="status-badge day">Day 3</span></h4>
+    <ul class="checklist-items">
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Generate 10 expression variations</div>
+          <div class="item-detail">Test all 5 expressions at 2 angles each</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Generate 10 pose variations</div>
+          <div class="item-detail">Test all 5 poses at 2 angles each</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Generate 10 background variations</div>
+          <div class="item-detail">Test different settings while maintaining character</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Generate 10 angle variations</div>
+          <div class="item-detail">Front, 3/4, profile, bird's eye, low angle, etc.</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Save approved reference images</div>
+          <div class="item-detail">Select 20+ best variations for style guide</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="week-header">
+    <h3>Days 4-7: Style Guide & Documentation</h3>
+    <p>Create your reference documentation and locked system</p>
+  </div>
+
+  <div class="checklist-block">
+    <h4>Day 4: Style Guide Creation <span class="status-badge day">Day 4</span></h4>
+    <ul class="checklist-items">
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Document DOs and DON'Ts</div>
+          <div class="item-detail">What to include and what to avoid in character generation</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create color reference sheet</div>
+          <div class="item-detail">Include hex codes and when to use each color</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Compile approved reference images</div>
+          <div class="item-detail">20+ variations covering expressions, poses, settings</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Document brand voice guidelines</div>
+          <div class="item-detail">Tone, vocabulary, style of communication</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="checklist-block">
+    <h4>Day 5-7: Final Lock & Testing <span class="status-badge day">Days 5-7</span></h4>
+    <ul class="checklist-items">
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Generate final 50+ consistency tests</div>
+          <div class="item-detail">Full stress test of all prompt variations</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create merchandise-ready assets</div>
+          <div class="item-detail">Transparent PNG on white background</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Finalize prompt library document</div>
+          <div class="item-detail">All approved prompts in one organized file</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Week 1 Completion Checklist:</div>
+          <div class="item-detail">
+            <ul class="sub-checklist">
+              <li>Character concept document complete</li>
+              <li>10+ seed prompts locked</li>
+              <li>50+ consistency tests passed</li>
+              <li>Style guide documented</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="tip-callout">
+    <h4>Week 1 Success Criteria</h4>
+    <p>You can regenerate your character perfectly from memory using only your documented prompts. Any team member could use your prompts to generate consistent results.</p>
+  </div>
+</section>
+
+<!-- WEEK 2 CHECKLIST -->
+<section class="checklist-page" id="week2-checklist">
+  <div class="section-header">
+    <span class="section-num">Week 2</span>
+    <h2 class="section-title">Batch Production — Days 8-14</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-fill" style="width: 33%;"></div>
+  </div>
+
+  <div class="week-header">
+    <h3>Days 8-10: Script the 12-Part Series</h3>
+    <p>Create cohesive narrative with strong hooks and retention mechanics</p>
+  </div>
+
+  <div class="checklist-block">
+    <h4>Day 8: Episode Planning <span class="status-badge day">Day 8</span></h4>
+    <ul class="checklist-items">
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Outline Episode 1-4 scripts</div>
+          <div class="item-detail">Include hook, problem, solution, demo, CTA</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Define each episode's retention mechanics</div>
+          <div class="item-detail">Where does the hook land? What keeps them watching?</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Plan character appearances</div>
+          <div class="item-detail">When does your character appear? What's their role?</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="checklist-block">
+    <h4>Day 9: Script Episodes 5-8 <span class="status-badge day">Day 9</span></h4>
+    <ul class="checklist-items">
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Write Episodes 5-8 full scripts</div>
+          <div class="item-detail">Each script: hook → problem → character → solution → demo → CTA</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create visual asset requirements</div>
+          <div class="item-detail">List what character visuals each episode needs</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Plan audio/SFX needs</div>
+          <div class="item-detail">Transitions, music beds, sound effects</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="checklist-block">
+    <h4>Day 10: Script Episodes 9-12 <span class="status-badge day">Day 10</span></h4>
+    <ul class="checklist-items">
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Write Episodes 9-12 scripts</div>
+          <div class="item-detail">Episode 12 should lead to your digital product</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create cross-referencing system</div>
+          <div class="item-detail">Episodes reference each other for retention</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Final review of all 12 scripts</div>
+          <div class="item-detail">Check for consistency, gaps, and flow</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="week-header">
+    <h3>Days 11-12: Batch Visual Asset Production</h3>
+    <p>Generate all character visual elements at scale</p>
+  </div>
+
+  <div class="checklist-block">
+    <h4>Day 11: Character Assets <span class="status-badge day">Day 11</span></h4>
+    <ul class="checklist-items">
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Generate 5 intro variations</div>
+          <div class="item-detail">Different styles, all using locked seed prompts</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Generate 5 outro variations</div>
+          <div class="item-detail">Call to action endings, follow prompts</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Generate 20+ reaction shots</div>
+          <div class="item-detail">Expressions for common emotional responses</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Generate teaching poses</div>
+          <div class="item-detail">Character in explaining/demonstrating positions</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="checklist-block">
+    <h4>Day 12: Backgrounds & Transitions <span class="status-badge day">Day 12</span></h4>
+    <ul class="checklist-items">
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Generate 10+ branded backgrounds</div>
+          <div class="item-detail">Consistent workspace, office, tech environments</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create transition elements</div>
+          <div class="item-detail">Branded motion graphics, text animations</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Organize all assets by episode</div>
+          <div class="item-detail">Folder structure: /Intros, /Outros, /Reactions, /Backgrounds</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create asset usage map</div>
+          <div class="item-detail">Which assets go with which episodes</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="week-header">
+    <h3>Days 13-14: Audio & Editing Templates</h3>
+    <p>Complete your production toolkit</p>
+  </div>
+
+  <div class="checklist-block">
+    <h4>Day 13-14: Audio Production <span class="status-badge day">Days 13-14</span></h4>
+    <ul class="checklist-items">
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Record 30 minutes clean audio</div>
+          <div class="item-detail">For voice cloning service setup</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Curate 20+ SFX files</div>
+          <div class="item-detail">Transitions, impacts, notifications, ambience</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">License music tracks</div>
+          <div class="item-detail">5-10 tracks in your brand mood/style</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create editing templates</div>
+          <div class="item-detail">Premiere, DaVinci, or CapCut templates</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Week 2 Completion Checklist:</div>
+          <div class="item-detail">
+            <ul class="sub-checklist">
+              <li>All 12 episodes scripted</li>
+              <li>50+ visual assets generated</li>
+              <li>5+ intro/outro variations</li>
+              <li>Audio library complete</li>
+              <li>Editing templates ready</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="tip-callout">
+    <h4>Week 2 Success Criteria</h4>
+    <p>You can produce a month's worth of content in a single week using your locked prompts and templates. No more starting from scratch — everything is reusable.</p>
+  </div>
+</section>
+
+<!-- WEEK 3 CHECKLIST -->
+<section class="checklist-page" id="week3-checklist">
+  <div class="section-header">
+    <span class="section-num">Week 3</span>
+    <h2 class="section-title">Funnel & Launch — Days 15-21</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-fill" style="width: 66%;"></div>
+  </div>
+
+  <div class="week-header">
+    <h3>Days 15-17: Digital Product Architecture</h3>
+    <p>Build your monetizable companion product</p>
+  </div>
+
+  <div class="checklist-block">
+    <h4>Day 15: Product Design <span class="status-badge day">Day 15</span></h4>
+    <ul class="checklist-items">
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Define three-tier pricing structure</div>
+          <div class="item-detail">Starter $27, Professional $47, Agency $199</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Map all deliverables to tiers</div>
+          <div class="item-detail">What exactly does each tier include?</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create module outline</div>
+          <div class="item-detail">4 modules minimum: System, Production, Distribution, Monetization</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Research competitor pricing</div>
+          <div class="item-detail">Check 5+ similar products and their positioning</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="checklist-block">
+    <h4>Day 16-17: Content Creation <span class="status-badge day">Days 16-17</span></h4>
+    <ul class="checklist-items">
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create Module 1: Character IP System</div>
+          <div class="item-detail">PDF with your Week 1 learnings</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create Module 2: Production Kit</div>
+          <div class="item-detail">Templates, workflows, prompt library</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create Module 3: Distribution Playbook</div>
+          <div class="item-detail">Platform strategies, scheduling, analytics</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create Module 4: Monetization Guide</div>
+          <div class="item-detail">Pricing, funnels, scaling tactics</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create bonus materials</div>
+          <div class="item-detail">Checklists, swipe files, workbooks</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="week-header">
+    <h3>Days 18-19: Squeeze Page Build</h3>
+    <p>Create your high-converting landing page</p>
+  </div>
+
+  <div class="checklist-block">
+    <h4>Day 18: Page Structure <span class="status-badge day">Day 18</span></h4>
+    <ul class="checklist-items">
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Write compelling headline</div>
+          <div class="item-detail">"Get [specific outcome] without [frustration]"</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create problem/solution sections</div>
+          <div class="item-detail">Before/after framing</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Build what's inside section</div>
+          <div class="item-detail">List actual files and modules</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create "who this is for" section</div>
+          <div class="item-detail">Persona matching, disqualify wrong buyers</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="checklist-block">
+    <h4>Day 19: Pricing & CTAs <span class="status-badge day">Day 19</span></h4>
+    <ul class="checklist-items">
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Design three-tier pricing cards</div>
+          <div class="item-detail">Starter, Professional (highlighted), Agency</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Add testimonial placeholders</div>
+          <div class="item-detail">Placeholders only — collect real testimonials later</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create FAQ section</div>
+          <div class="item-detail">Address common objections</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Add final CTA with urgency</div>
+          <div class="item-detail">Clear action button, no confusion</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="week-header">
+    <h3>Days 20-21: Email & Payment Setup</h3>
+    <p>Activate your funnel infrastructure</p>
+  </div>
+
+  <div class="checklist-block">
+    <h4>Day 20-21: Funnel Activation <span class="status-badge day">Days 20-21</span></h4>
+    <ul class="checklist-items">
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Set up email capture form</div>
+          <div class="item-detail">Connect to email service (ConvertKit, Mailchimp)</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create 5-email welcome sequence</div>
+          <div class="item-detail">Value-first, soft sell approach</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Connect payment processor</div>
+          <div class="item-detail">Gumroad, Stripe, or similar</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Set up product delivery</div>
+          <div class="item-detail">Instant download after purchase</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Test complete funnel</div>
+          <div class="item-detail">Email capture → welcome → purchase → delivery</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Week 3 Completion:</div>
+          <div class="item-detail">
+            <ul class="sub-checklist">
+              <li>Digital product files complete</li>
+              <li>Sales page live</li>
+              <li>Email funnel active</li>
+              <li>Payment processing connected</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="tip-callout">
+    <h4>Week 3 Success Criteria</h4>
+    <p>A visitor can go from landing page → email capture → receive value → purchase → download product. The funnel is complete and tested.</p>
+  </div>
+</section>
+
+<!-- WEEK 4 CHECKLIST -->
+<section class="checklist-page" id="week4-checklist">
+  <div class="section-header">
+    <span class="section-num">Week 4</span>
+    <h2 class="section-title">Monetization — Days 22-30</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-fill" style="width: 100%;"></div>
+  </div>
+
+  <div class="week-header">
+    <h3>Days 22-25: Multi-Channel Distribution</h3>
+    <p>Deploy your content across platforms strategically</p>
+  </div>
+
+  <div class="checklist-block">
+    <h4>Day 22: Platform Setup <span class="status-badge day">Day 22</span></h4>
+    <ul class="checklist-items">
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Optimize YouTube channel</div>
+          <div class="item-detail">Banner, bio, links, branded content</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Set up TikTok business account</div>
+          <div class="item-detail">Profile optimization, content calendar</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Configure Instagram/Reels</div>
+          <div class="item-detail">Business profile, link in bio setup</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Set up scheduling tools</div>
+          <div class="item-detail">Buffer, Later, or Hypefury</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="checklist-block">
+    <h4>Day 23-25: Content Distribution <span class="status-badge day">Days 23-25</span></h4>
+    <ul class="checklist-items">
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Post daily on primary platform</div>
+          <div class="item-detail">Use batch-produced assets</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Implement repurposing system</div>
+          <div class="item-detail">1 long-form → 10 short-form clips</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Adapt content per platform</div>
+          <div class="item-detail">Hooks, thumbnails, captions optimized</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Engage with audience</div>
+          <div class="item-detail">Respond to comments, DMs, mentions</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Track performance metrics</div>
+          <div class="item-detail">Views, engagement, click-throughs</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="week-header">
+    <h3>Days 26-28: Conversion Optimization</h3>
+    <p>Activate and optimize your sales funnel</p>
+  </div>
+
+  <div class="checklist-block">
+    <h4>Day 26-28: Sales Activation <span class="status-badge day">Days 26-28</span></h4>
+    <ul class="checklist-items">
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Soft launch to warm audience</div>
+          <div class="item-detail">Email list, social followers first</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">A/B test headlines and CTAs</div>
+          <div class="item-detail">Try 2-3 variations, measure results</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Monitor conversion rates</div>
+          <div class="item-detail">Landing page → email → purchase</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Collect first testimonials</div>
+          <div class="item-detail">Ask buyers for feedback and reviews</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Create upsell path</div>
+          <div class="item-detail">Starter → Professional → Agency upgrades</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="week-header">
+    <h3>Days 29-30: Systems & Sustainability</h3>
+    <p>Build repeatable systems for ongoing operation</p>
+  </div>
+
+  <div class="checklist-block">
+    <h4>Day 29-30: System Building <span class="status-badge day">Days 29-30</span></h4>
+    <ul class="checklist-items">
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Schedule 30-day content calendar</div>
+          <div class="item-detail">All platforms, all content types</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Set up analytics dashboards</div>
+          <div class="item-detail">Cross-platform performance tracking</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Document what works</div>
+          <div class="item-detail">Create reference for next production cycle</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Plan next quarter's themes</div>
+          <div class="item-detail">Content roadmap for ongoing growth</div>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox">☐</div>
+        <div class="item-content">
+          <div class="item-title">Final Week 4 Checklist:</div>
+          <div class="item-detail">
+            <ul class="sub-checklist">
+              <li>3+ platforms active</li>
+              <li>Email funnel converting</li>
+              <li>First sales achieved</li>
+              <li>30-day calendar scheduled</li>
+              <li>Analytics tracking set up</li>
+              <li>Repeatable systems documented</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="tip-callout">
+    <h4>Month Complete!</h4>
+    <p>You now have a scalable character IP system, batch production capability, digital product, sales funnel, and distribution engine. The foundation is built — now iterate and scale.</p>
+  </div>
+</section>
+
+<!-- QUICK REFERENCE -->
+<section class="checklist-page" id="quick-ref">
+  <div class="section-header">
+    <span class="section-num">Quick Reference</span>
+    <h2 class="section-title">Essential Checkpoints</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="quick-ref">
+    <div class="ref-card">
+      <h5>Character Lock</h5>
+      <p>10+ seed prompts documented, 50+ variations tested, style guide complete</p>
+    </div>
+    <div class="ref-card">
+      <h5>Content Library</h5>
+      <p>12 scripts, 50+ assets, audio library, editing templates</p>
+    </div>
+    <div class="ref-card">
+      <h5>Digital Product</h5>
+      <p>4 modules, 3 pricing tiers, sales page live, payment connected</p>
+    </div>
+    <div class="ref-card">
+      <h5>Distribution</h5>
+      <p>3+ platforms, scheduling automated, analytics tracking</p>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <div class="label">Remember</div>
+    <p>Consistency beats perfection. Ship before it's polished. Iterate. Improve. Repeat. The first month is about building the machine — future months are about running it faster.</p>
+  </div>
+</section>
+
+</body>
+</html>
