@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character IP Blueprint — Build Your AI Content Brand</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+:root {
+  --primary: #1a1a2e;
+  --accent: #e94560;
+  --accent-light: #ff6b6b;
+  --bg-light: #f8f9fa;
+  --bg-dark: #16213e;
+  --text: #333;
+  --text-light: #666;
+  --white: #ffffff;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+  background: var(--white);
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Navigation */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(26, 26, 46, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 15px 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.nav-logo {
+  color: var(--white);
+  font-size: 14pt;
+  font-weight: 700;
+}
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-size: 13pt;
+  transition: color 0.3s;
+}
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--bg-dark) 100%);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  padding: 120px 20px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(233, 69, 96, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero-content {
+  max-width: 700px;
+  position: relative;
+  z-index: 1;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(233, 69, 96, 0.2);
+  color: var(--accent-light);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 11pt;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+.hero h1 {
+  font-size: clamp(36pt, 5vw, 56pt);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 25px;
+}
+.hero h1 span {
+  color: var(--accent);
+}
+.hero p {
+  font-size: 18pt;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+.hero-cta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--white);
+  padding: 18px 40px;
+  border-radius: 50px;
+  font-size: 14pt;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(233, 69, 96, 0.4);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 30px rgba(233, 69, 96, 0.5);
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.8);
+  padding: 18px 30px;
+  font-size: 14pt;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.btn-secondary:hover {
+  color: var(--white);
+}
+.hero-meta {
+  display: flex;
+  gap: 40px;
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.meta-item {
+  text-align: center;
+}
+.meta-item .num {
+  font-size: 28pt;
+  font-weight: 700;
+  color: var(--accent);
+}
+.meta-item .label {
+  font-size: 10pt;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Problem Section */
+.problem-section {
+  padding: 100px 20px;
+  background: var(--bg-light);
+}
+.problem-section h2 {
+  text-align: center;
+  font-size: 32pt;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+.problem-section .subtitle {
+  text-align: center;
+  font-size: 16pt;
+  color: var(--text-light);
+  max-width: 600px;
+  margin: 0 auto 60px;
+}
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.problem-card {
+  background: var(--white);
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  border-left: 4px solid var(--accent);
+}
+.problem-card h3 {
+  font-size: 16pt;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+.problem-card p {
+  color: var(--text-light);
+  font-size: 14pt;
+}
+
+/* Solution Section */
+.solution-section {
+  padding: 100px 20px;
+  background: var(--white);
+}
+.solution-section h2 {
+  text-align: center;
+  font-size: 32pt;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+.solution-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 60px auto 0;
+}
+.solution-card {
+  background: linear-gradient(135deg, var(--bg-dark), var(--primary));
+  color: var(--white);
+  padding: 40px;
+  border-radius: 16px;
+  text-align: center;
+}
+.solution-card .icon {
+  width: 70px;
+  height: 70px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 25px;
+  font-size: 28pt;
+}
+.solution-card h3 {
+  font-size: 18pt;
+  margin-bottom: 15px;
+}
+.solution-card p {
+  color: rgba(255,255,255,0.8);
+  font-size: 14pt;
+}
+
+/* What's Inside Section */
+.inside-section {
+  padding: 100px 20px;
+  background: var(--bg-light);
+}
+.inside-section h2 {
+  text-align: center;
+  font-size: 32pt;
+  color: var(--primary);
+  margin-bottom: 60px;
+}
+.inside-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.inside-card {
+  background: var(--white);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.inside-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+.inside-card .file-tag {
+  display: inline-block;
+  background: var(--bg-light);
+  color: var(--accent);
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 9pt;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+.inside-card h3 {
+  font-size: 16pt;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+.inside-card p {
+  color: var(--text-light);
+  font-size: 13pt;
+  margin-bottom: 15px;
+}
+.inside-card .tier-info {
+  font-size: 11pt;
+  color: var(--text-light);
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+/* Who This Is For Section */
+.who-section {
+  padding: 100px 20px;
+  background: var(--white);
+}
+.who-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.who-for h2 {
+  font-size: 28pt;
+  color: var(--primary);
+  margin-bottom: 30px;
+}
+.who-list {
+  list-style: none;
+}
+.who-list li {
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  font-size: 14pt;
+}
+.who-list li::before {
+  content: '+';
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 16pt;
+}
+.not-for {
+  background: var(--bg-light);
+  padding: 40px;
+  border-radius: 16px;
+}
+.not-for h3 {
+  font-size: 18pt;
+  color: var(--primary);
+  margin-bottom: 25px;
+}
+.not-list {
+  list-style: none;
+}
+.not-list li {
+  padding: 12px 0;
+  color: var(--text-light);
+  font-size: 14pt;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.not-list li::before {
+  content: '−';
+  color: var(--text-light);
+  font-weight: 700;
+}
+
+/* Benefits Section */
+.benefits-section {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, var(--primary), var(--bg-dark));
+  color: var(--white);
+}
+.benefits-section h2 {
+  text-align: center;
+  font-size: 32pt;
+  margin-bottom: 60px;
+}
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.benefit-card {
+  background: rgba(255,255,255,0.05);
+  padding: 35px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.benefit-card h3 {
+  font-size: 18pt;
+  margin-bottom: 15px;
+}
+.benefit-card p {
+  color: rgba(255,255,255,0.7);
+  font-size: 14pt;
+}
+
+/* Pricing Section */
+.pricing-section {
+  padding: 100px 20px;
+  background: var(--bg-light);
+}
+.pricing-section h2 {
+  text-align: center;
+  font-size: 32pt;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+.pricing-section .subtitle {
+  text-align: center;
+  font-size: 16pt;
+  color: var(--text-light);
+  margin-bottom: 60px;
+}
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.pricing-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  position: relative;
+}
+.pricing-card.popular {
+  border: 3px solid var(--accent);
+  transform: scale(1.05);
+}
+.pricing-card .badge {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: var(--white);
+  padding: 8px 25px;
+  border-radius: 20px;
+  font-size: 11pt;
+  font-weight: 600;
+}
+.pricing-card h3 {
+  font-size: 20pt;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+.pricing-card .price {
+  font-size: 42pt;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 25px;
+}
+.pricing-card .price span {
+  font-size: 16pt;
+  color: var(--text-light);
+  font-weight: 400;
+}
+.pricing-card .best-for {
+  font-size: 12pt;
+  color: var(--text-light);
+  margin-bottom: 25px;
+}
+.pricing-features {
+  list-style: none;
+  text-align: left;
+  margin-bottom: 30px;
+}
+.pricing-features li {
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14pt;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pricing-features li::before {
+  content: '✓';
+  color: var(--accent);
+  font-weight: 700;
+}
+.pricing-card .btn {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  background: var(--primary);
+  color: var(--white);
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+.pricing-card.popular .btn {
+  background: var(--accent);
+}
+
+/* Testimonials Section */
+.testimonials-section {
+  padding: 100px 20px;
+  background: var(--white);
+}
+.testimonials-section h2 {
+  text-align: center;
+  font-size: 32pt;
+  color: var(--primary);
+  margin-bottom: 60px;
+}
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.testimonial-card {
+  background: var(--bg-light);
+  padding: 35px;
+  border-radius: 16px;
+}
+.testimonial-card .quote {
+  font-size: 15pt;
+  color: var(--text);
+  margin-bottom: 25px;
+  font-style: italic;
+  line-height: 1.7;
+}
+.testimonial-card .author {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.testimonial-card .avatar {
+  width: 50px;
+  height: 50px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 18pt;
+}
+.testimonial-card .author-info .name {
+  font-weight: 600;
+  color: var(--primary);
+}
+.testimonial-card .author-info .role {
+  font-size: 12pt;
+  color: var(--text-light);
+}
+
+/* FAQ Section */
+.faq-section {
+  padding: 100px 20px;
+  background: var(--bg-light);
+}
+.faq-section h2 {
+  text-align: center;
+  font-size: 32pt;
+  color: var(--primary);
+  margin-bottom: 60px;
+}
+.faq-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.faq-item {
+  background: var(--white);
+  margin-bottom: 15px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.faq-question {
+  padding: 25px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 15pt;
+  color: var(--primary);
+}
+.faq-question::after {
+  content: '+';
+  font-size: 20pt;
+  color: var(--accent);
+}
+.faq-item.active .faq-question::after {
+  content: '−';
+}
+.faq-answer {
+  padding: 0 25px 25px;
+  color: var(--text-light);
+  font-size: 14pt;
+  display: none;
+}
+.faq-item.active .faq-answer {
+  display: block;
+}
+
+/* Final CTA Section */
+.final-cta {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, var(--accent), #c1334d);
+  color: var(--white);
+  text-align: center;
+}
+.final-cta h2 {
+  font-size: 36pt;
+  margin-bottom: 25px;
+}
+.final-cta p {
+  font-size: 18pt;
+  opacity: 0.9;
+  margin-bottom: 40px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.final-cta .btn {
+  display: inline-block;
+  background: var(--white);
+  color: var(--accent);
+  padding: 20px 50px;
+  border-radius: 50px;
+  font-size: 16pt;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.3s;
+}
+.final-cta .btn:hover {
+  transform: scale(1.05);
+}
+
+/* Footer */
+.footer {
+  background: var(--primary);
+  color: rgba(255,255,255,0.6);
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 12pt;
+}
+.footer a {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+}
+.footer a:hover {
+  color: var(--accent);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  .hero {
+    padding: 100px 20px 60px;
+  }
+  .hero h1 {
+    font-size: 32pt;
+  }
+  .hero-meta {
+    flex-wrap: wrap;
+    gap: 25px;
+  }
+  .who-content {
+    grid-template-columns: 1fr;
+  }
+  .pricing-card.popular {
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-content">
+    <div class="nav-logo">Character IP Blueprint</div>
+    <div class="nav-links">
+      <a href="#problem">Problem</a>
+      <a href="#inside">What's Inside</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container hero-content">
+    <span class="hero-badge">Digital Product Blueprint</span>
+    <h1>Build a Scalable <span>Character IP</span> for AI Content Creation</h1>
+    <p>Get a complete 4-week execution system for building a recognizable, monetizable character universe without spending months on trial and error.</p>
+    <div class="hero-cta">
+      <a href="#pricing" class="btn-primary">Get Instant Access</a>
+      <a href="#inside" class="btn-secondary">
+        See What's Inside
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg>
+      </a>
+    </div>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <div class="num">30</div>
+        <div class="label">Days to System</div>
+      </div>
+      <div class="meta-item">
+        <div class="num">12</div>
+        <div class="label">Episode Series</div>
+      </div>
+      <div class="meta-item">
+        <div class="num">50+</div>
+        <div class="label">Assets Included</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Problem Section -->
+<section class="problem-section" id="problem">
+  <div class="container">
+    <h2>The Problem</h2>
+    <p class="subtitle">You are not struggling because you lack motivation. You are struggling because you do not have a clear system.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <h3>Anonymous Content</h3>
+        <p>Your AI tutorials look like everyone else's. No visual identity, no brand recognition, no way to stand out in a crowded feed.</p>
+      </div>
+      <div class="problem-card">
+        <h3>Inconsistent Visuals</h3>
+        <p>Every time you try to create character-based content, the face changes, the style shifts, and your brand looks fractured.</p>
+      </div>
+      <div class="problem-card">
+        <h3>No Monetization Path</h3>
+        <p>You are creating content but have no digital product, no email list, and no way to convert viewers into buyers.</p>
+      </div>
+      <div class="problem-card">
+        <h3>Production Bottlenecks</h3>
+        <p>Content takes too long because you start from scratch every time. No templates, no systems, no scalable workflow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Solution Section -->
+<section class="solution-section">
+  <div class="container">
+    <h2>The Solution</h2>
+    <div class="solution-grid">
+      <div class="solution-card">
+        <div class="icon">🎯</div>
+        <h3>Lock Your Character</h3>
+        <p>A signature visual identity that remains perfectly consistent across every piece of content you create.</p>
+      </div>
+      <div class="solution-card">
+        <div class="icon">⚡</div>
+        <h3>Batch Production</h3>
+        <p>A repeatable system for creating a month's worth of premium content in a single week.</p>
+      </div>
+      <div class="solution-card">
+        <div class="icon">💰</div>
+        <h3>Digital Product Ready</h3>
+        <p>A complete companion product with three pricing tiers, ready to launch alongside your content.</p>
+      </div>
+      <div class="solution-card">
+        <div class="icon">📈</div>
+        <h3>Distribution Engine</h3>
+        <p>A multi-channel strategy for deploying your content across platforms with optimized hooks and descriptions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What's Inside Section -->
+<section class="inside-section" id="inside">
+  <div class="container">
+    <h2>What's Inside</h2>
+    <div class="inside-grid">
+      <div class="inside-card">
+        <span class="file-tag">PDF Blueprint</span>
+        <h3>Character IP Blueprint</h3>
+        <p>The complete 4-week execution system. From character design to multi-channel distribution.</p>
+        <div class="tier-info">Included in all tiers</div>
+      </div>
+      <div class="inside-card">
+        <span class="file-tag">Workbook</span>
+        <h3>Implementation Workbook</h3>
+        <p>Fill-in-the-blank exercises for every step. Interactive format with templates and planning tools.</p>
+        <div class="tier-info">Starter +</div>
+      </div>
+      <div class="inside-card">
+        <span class="file-tag">Checklists</span>
+        <h3>30-Day Execution Checklists</h3>
+        <p>Day-by-day action lists with checkboxes. Print and track your progress through every week.</p>
+        <div class="tier-info">Starter +</div>
+      </div>
+      <div class="inside-card">
+        <span class="file-tag">Prompt Pack</span>
+        <h3>Prompts & Templates Pack</h3>
+        <p>Complete library of seed prompts for Midjourney, DALL-E, Stable Diffusion, and video tools.</p>
+        <div class="tier-info">Professional +</div>
+      </div>
+      <div class="inside-card">
+        <span class="file-tag">Swipe Files</span>
+        <h3>Sales Page Swipe Files</h3>
+        <p>Proven copy formulas and complete sales page template. Customize and launch faster.</p>
+        <div class="tier-info">Professional +</div>
+      </div>
+      <div class="inside-card">
+        <span class="file-tag">White-Label</span>
+        <h3>White-Label Rights</h3>
+        <p>License to rebrand and resell as your own product. Full commercial rights included.</p>
+        <div class="tier-info">Agency tier only</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Who This Is For Section -->
+<section class="who-section">
+  <div class="container who-content">
+    <div class="who-for">
+      <h2>Who This Is For</h2>
+      <ul class="who-list">
+        <li>AI content creators who want to build a recognizable visual brand</li>
+        <li>Automation consultants seeking to monetize expertise with digital products</li>
+        <li>Tech educators building scalable content production systems</li>
+        <li>Entrepreneurs launching AI-focused digital product channels</li>
+        <li>Anyone wanting to turn content into a monetizable asset library</li>
+      </ul>
+    </div>
+    <div class="not-for">
+      <h3>This Is NOT For</h3>
+      <ul class="not-list">
+        <li>People looking for guaranteed overnight success</li>
+        <li>Those who will not customize templates to their specific niche</li>
+        <li>People expecting done-for-you consulting or hand-holding</li>
+        <li>Anyone unwilling to put in the work to execute the system</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="benefits-section">
+  <div class="container">
+    <h2>What You Get</h2>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <h3>Consistent Character System</h3>
+        <p>Never worry about your character looking different across generations. Lock your visual identity once and replicate it perfectly.</p>
+      </div>
+      <div class="benefit-card">
+        <h3>Batch Production Workflow</h3>
+        <p>Produce a month's worth of premium content in a single week using our proven template and editing system.</p>
+      </div>
+      <div class="benefit-card">
+        <h3>Monetization Architecture</h3>
+        <p>Three-tier pricing structure with complete digital product. Email funnel, sales page, and payment integration guides.</p>
+      </div>
+      <div class="benefit-card">
+        <h3>Multi-Channel Distribution</h3>
+        <p>Deploy across YouTube, TikTok, Instagram, and LinkedIn with optimized hooks and repurposing strategies.</p>
+      </div>
+      <div class="benefit-card">
+        <h3>Prompt Library</h3>
+        <p>50+ tested prompts for image and video generation. Copy, paste, and customize for your specific character.</p>
+      </div>
+      <div class="benefit-card">
+        <h3>Repeatable Systems</h3>
+        <p>Build once, scale infinitely. Every template, every workflow, every system designed for ongoing operation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="pricing-section" id="pricing">
+  <div class="container">
+    <h2>Simple, Transparent Pricing</h2>
+    <p class="subtitle">One product. Three tiers. Choose what fits your goals.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3>Starter</h3>
+        <div class="price">$27<span>/one-time</span></div>
+        <p class="best-for">For creators who want the core framework</p>
+        <ul class="pricing-features">
+          <li>Character IP Blueprint (PDF)</li>
+          <li>Implementation Workbook</li>
+          <li>30-Day Checklists</li>
+          <li>Email sequence template</li>
+          <li>Lifetime access</li>
+        </ul>
+        <a href="#" class="btn">Get Started</a>
+      </div>
+      <div class="pricing-card popular">
+        <span class="badge">Most Popular</span>
+        <h3>Professional</h3>
+        <div class="price">$47<span>/one-time</span></div>
+        <p class="best-for">For creators who want the complete system</p>
+        <ul class="pricing-features">
+          <li>Everything in Starter</li>
+          <li>Prompts & Templates Pack</li>
+          <li>Sales Page Swipe Files</li>
+          <li>Distribution Playbook</li>
+          <li>Monetization Guide</li>
+          <li>Priority email support</li>
+        </ul>
+        <a href="#" class="btn">Get Started</a>
+      </div>
+      <div class="pricing-card">
+        <h3>Agency</h3>
+        <div class="price">$199<span>/one-time</span></div>
+        <p class="best-for">For creators who want commercial rights</p>
+        <ul class="pricing-features">
+          <li>Everything in Professional</li>
+          <li>White-label license</li>
+          <li>Resale rights included</li>
+          <li>Client delivery templates</li>
+          <li>Implementation scripts</li>
+          <li>Direct creator access</li>
+        </ul>
+        <a href="#" class="btn">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+  <div class="container">
+    <h2>What Creators Are Saying</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p class="quote">"I spent months trying to get consistent character outputs. This system locked everything in one week."</p>
+        <div class="author">
+          <div class="avatar">M</div>
+          <div class="author-info">
+            <div class="name">[REAL TESTIMONIAL]</div>
+            <div class="role">AI Content Creator</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="quote">"The prompt library alone is worth the price. I went from inconsistent results to production-ready assets in days."</p>
+        <div class="author">
+          <div class="avatar">S</div>
+          <div class="author-info">
+            <div class="name">[REAL TESTIMONIAL]</div>
+            <div class="role">Automation Consultant</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="quote">"Finally launched my digital product. The sales page template and email sequence made everything so much easier."</p>
+        <div class="author">
+          <div class="avatar">J</div>
+          <div class="author-info">
+            <div class="name">[REAL TESTIMONIAL]</div>
+            <div class="role">Tech Educator</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-container">
+      <div class="faq-item">
+        <div class="faq-question">Do I need any design experience?</div>
+        <div class="faq-answer">No. The system is designed for non-designers. You follow the prompts, use the templates, and the system handles the rest. No design skills required.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">What image/video tools work with this?</div>
+        <div class="faq-answer">The prompts work with Midjourney, DALL-E 3, Stable Diffusion, Flux, Sora, Kling, Pika, and Runway. We include specific syntax for each platform.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">How long until I see results?</div>
+        <div class="faq-answer">You will have a locked character system and batch-produced content within 2 weeks. First sales typically come within 30 days if you execute consistently.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Is this a subscription or one-time?</div>
+        <div class="faq-answer">One-time payment. Pay once, access forever. No recurring fees.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Can I resell this as my own product?</div>
+        <div class="faq-answer">Only with the Agency tier. The Agency license includes white-label rights and commercial resale permissions.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">What if I'm not happy with the product?</div>
+        <div class="faq-answer">We offer a 30-day satisfaction guarantee. If you complete the exercises and don't find value, contact us for a full refund.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA Section -->
+<section class="final-cta">
+  <div class="container">
+    <h2>Start Building Your Character IP Today</h2>
+    <p>Join creators who have locked their visual identity and built scalable content systems.</p>
+    <a href="#pricing" class="btn">Get Instant Access</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>&copy; 2026 Character IP Blueprint. All rights reserved.</p>
+  <p style="margin-top: 10px;"><a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">Contact</a></p>
+</footer>
+
+<script>
+// FAQ Accordion
+document.querySelectorAll('.faq-question').forEach(question => {
+  question.addEventListener('click', () => {
+    const item = question.parentElement;
+    const isActive = item.classList.contains('active');
+
+    // Close all items
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+
+    // Open clicked item if it wasn't active
+    if (!isActive) {
+      item.classList.add('active');
+    }
+  });
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
